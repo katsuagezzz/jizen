@@ -51,7 +51,8 @@ def main() -> None:
 
     pages = sorted(
         (p for p in DIST.rglob("*.html") if p.name != "index.html" or p.parent != DIST),
-        key=lambda p: str(p.relative_to(DIST)),
+        # 数字は数値として比べる（day10 が day2 より後に並ぶように）
+        key=lambda p: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", str(p.relative_to(DIST)))],
     )
     items = "\n".join(card(i, p) for i, p in enumerate(pages)) or (
         '    <li class="empty">まだ資料はありません。</li>'
