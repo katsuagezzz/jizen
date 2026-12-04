@@ -15,6 +15,7 @@
 
 - 資料：`public/materials/jizen_day{N}.html`
 - 講義のまとめ（講義メモ）：`public/materials/jizen_day{N}_summary.html`
+- 補足資料（ユーザーから受け取ったHTMLなど）：`public/materials/jizen_day{N}_{内容}.html`（例：`jizen_day10_nomad.html`）。`<title>` を `Day{N} 本題 - 副題` に直し、一覧へ戻るリンクと本資料へのリンクを付ける
 - 画像：`public/materials/img/day{N}_*.jpg|png`（ページからは `/materials/img/...` のルート絶対パスで参照）
 - 一覧ページ（トップ）は `build_site.py` が自動生成する。カードは各ページの `<title>` から作られ、新しい順（タイトルの Day 番号が大きい順、同じ Day ではまとめが先）に並ぶ。カードの色・絵文字は古い順の位置で決まるので、資料を足しても既存カードの色は変わらない。
   - `<title>` は `Day{N} 本題 - 副題` の形にする（「Day{N}」がバッジ、「副題」がラベルになる）。
