@@ -31,6 +31,12 @@ def split_title(title: str) -> tuple[str, str, str]:
     return day, main.strip(), sub.strip()
 
 
+def day_number(path: Path) -> int:
+    """タイトルの「DayN」の N。ファイル名と Day がずれている旧ページにも対応する。"""
+    m = re.match(r"Day\s*(\d+)", page_title(path))
+    return int(m.group(1)) if m else -1
+
+
 def card(i: int, path: Path) -> str:
     href = "/" + html.escape(path.relative_to(DIST).as_posix())
     day, main, sub = split_title(page_title(path))
@@ -54,7 +60,11 @@ def main() -> None:
         # 数字は数値として比べる（day10 が day2 より後に並ぶように）
         key=lambda p: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", str(p.relative_to(DIST)))],
     )
-    items = "\n".join(card(i, p) for i, p in enumerate(pages)) or (
+    # 色と絵文字は古い順の位置で決める（新しい資料が増えても既存カードの色が変わらない）
+    color_index = {p: i for i, p in enumerate(pages)}
+    # 表示は新しい順：タイトルの Day 番号が大きいものを先に、同じ Day ではまとめ（講義後に作る）を先に
+    pages.sort(key=lambda p: (day_number(p), "_summary" in p.name, color_index[p]), reverse=True)
+    items = "\n".join(card(color_index[p], p) for p in pages) or (
         '    <li class="empty">まだ資料はありません。</li>'
     )
 

@@ -16,7 +16,7 @@
 - 資料：`public/materials/jizen_day{N}.html`
 - 講義のまとめ（講義メモ）：`public/materials/jizen_day{N}_summary.html`
 - 画像：`public/materials/img/day{N}_*.jpg|png`（ページからは `/materials/img/...` のルート絶対パスで参照）
-- 一覧ページ（トップ）は `build_site.py` が自動生成する。カードは各ページの `<title>` から作られ、ファイル名順に並ぶ。
+- 一覧ページ（トップ）は `build_site.py` が自動生成する。カードは各ページの `<title>` から作られ、新しい順（タイトルの Day 番号が大きい順、同じ Day ではまとめが先）に並ぶ。カードの色・絵文字は古い順の位置で決まるので、資料を足しても既存カードの色は変わらない。
   - `<title>` は `Day{N} 本題 - 副題` の形にする（「Day{N}」がバッジ、「副題」がラベルになる）。
   - まとめページは `Day{N} 講義のまとめ - 内容をつないだ副題`。
 - Day6以降は講義のDayとファイル名の番号を一致させる。Day5以前は配布済みURLを残すため旧名のまま：
