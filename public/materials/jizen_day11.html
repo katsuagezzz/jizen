@@ -258,18 +258,58 @@
 
 <div class="intro">
   <p>Day10の「思想：ノマド → 実現方法：ワーキングホリデー」の続き。思想の系譜をAIで自分用にまとめ、実際にワーキングホリデーを使っている人の話と実例に触れる。</p>
-  <p>この回の内容：①プロンプト：ノマドの系譜と、情報が届くスペース　②ゲスト：卒業生が語るワーキングホリデーの活用（11:00〜）　③AI講座：ワーキングホリデーを活用している人たちをまとめる</p>
+  <p>この回の内容：①プロンプト：情報が届くスペースと、ノマドの系譜　②ゲスト：卒業生が語るワーキングホリデーの活用（11:00〜）　③AI講座：ワーキングホリデーを活用している人たちをまとめる</p>
 </div>
 
 <!-- ============ 1 ============ -->
-<div class="sec"><span class="icon">1️⃣</span><h2>プロンプト：ノマドの系譜と、情報が届くスペース</h2></div>
+<div class="sec"><span class="icon">1️⃣</span><h2>プロンプト：情報が届くスペースと、ノマドの系譜</h2></div>
 <p class="lead2">次のプロンプトを、Museなど自分の使っているAIに入力する。</p>
+<h3 style="margin:6px 0 8px;font-size:1.05rem">情報が自動で届くスペースを作る</h3>
+<p class="lead2">人物やメディアを指定して、新しい情報が出たら更新・通知させる。Day8・Day10で扱った「自分用のメディア」を、人物とニュースに当てはめる。</p>
+<div class="viz">
+  <h3>図1　プロンプト1〜3の違い</h3>
+  <div class="tw scroll"><table class="tbl cards">
+    <thead><tr><th>プロンプト</th><th>対象</th><th>集めるもの</th><th>届き方</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>橘玲（日本の作家）</td><td>書籍・ブログ・X・寄稿</td><td>新しい情報が出たら更新</td></tr>
+      <tr><td>2</td><td>ユヴァル・ノア・ハラリ（イスラエルの歴史学者）</td><td>書籍・ブログ・X・寄稿</td><td>新しい情報が出たら更新</td></tr>
+      <tr><td>3</td><td>BBC（英国の公共放送）</td><td>最新ニュース</td><td>毎日3つ、日本語で</td></tr>
+    </tbody>
+  </table></div>
+</div>
+<div style="margin-top:14px"><div class="pbox">
+  <div class="ph"><span>プロンプト1：橘玲のスペース</span><button type="button" data-copy="p1c">コピー</button></div>
+  <pre id="p1c">作家「橘玲」さんの書籍、ブログ、X、寄稿をスペースとしてまとめてください。常に新しいデーたが出たら更新して。</pre>
+</div></div>
+<div style="margin-top:12px"><div class="pbox">
+  <div class="ph"><span>プロンプト2：ユヴァル・ノア・ハラリのスペース</span><button type="button" data-copy="p1b">コピー</button></div>
+  <pre id="p1b">イスラエルの学者「ユヴァル・ノア・ハラリ」の書籍、ブログ、X、寄稿をスペースとしてまとめてください。常に新しいデーたが出たら更新して。</pre>
+</div></div>
+<div style="margin-top:12px"><div class="pbox">
+  <div class="ph"><span>プロンプト3：BBCの最新情報を毎日届ける</span><button type="button" data-copy="p1d">コピー</button></div>
+  <pre id="p1d">英国メディア「BBC」の最新情報を日本語で毎日3つ知らせて。</pre>
+</div></div>
+<div class="grid2" style="margin-top:14px">
+  <div class="box a"><h3>うまく動かないとき</h3><ul>
+    <li>「毎朝7時に」など、届ける時刻を指定する</li>
+    <li>「新しいものがない日は、ないと知らせて」と書く</li>
+    <li>出典のURLを必ず付けさせる</li>
+  </ul></div>
+  <div class="box y"><h3>確認すること</h3><ul>
+    <li>本人の公式アカウント・公式サイトかどうか</li>
+    <li>寄稿は掲載元のメディアと日付</li>
+    <li>ニュースの翻訳は、見出しだけでなく本文の要点が合っているか</li>
+  </ul></div>
+</div>
+
+
+<h3 style="margin:26px 0 8px;font-size:1.05rem">ノマドの系譜をまとめる</h3>
 <div class="pbox">
-  <div class="ph"><span>プロンプト1：ノマドの系譜をまとめる</span><button type="button" data-copy="p1">コピー</button></div>
+  <div class="ph"><span>プロンプト4：ノマドの系譜をまとめる</span><button type="button" data-copy="p1">コピー</button></div>
   <pre id="p1">ノマドとは？ノマドの系譜を把握したいです。ドゥールズ=ガタリから、アタリ、ユハス、ダイヤモンドの主要な著作をその関連性と概要をまとめて</pre>
 </div>
 <div class="viz" style="margin-top:16px">
-  <h3>図1　まとめる対象の4人（年代順）</h3>
+  <h3>図2　まとめる対象の4人（年代順）</h3>
   <div class="gen4">
     <div><small>1972・1980</small><b>ドゥルーズ＝ガタリ</b>『アンチ・オイディプス』『千のプラトー』</div>
     <div><small>1997・2005</small><b>ダイアモンド</b>『銃・病原菌・鉄』『文明崩壊』</div>
@@ -289,44 +329,6 @@
     <li>人名・書名・刊行年を原典の情報で確かめる</li>
     <li>原著の刊行年と邦訳の刊行年を区別する</li>
     <li>著者の主張と、AIの解釈を分けて書かせる</li>
-  </ul></div>
-</div>
-
-<h3 style="margin:26px 0 8px;font-size:1.05rem">情報が自動で届くスペースを作る</h3>
-<p class="lead2">人物やメディアを指定して、新しい情報が出たら更新・通知させる。Day8・Day10で扱った「自分用のメディア」を、人物とニュースに当てはめる。</p>
-<div class="viz">
-  <h3>図2　3つのプロンプトの違い</h3>
-  <div class="tw scroll"><table class="tbl cards">
-    <thead><tr><th>プロンプト</th><th>対象</th><th>集めるもの</th><th>届き方</th></tr></thead>
-    <tbody>
-      <tr><td>2</td><td>ユヴァル・ノア・ハラリ（イスラエルの歴史学者）</td><td>書籍・ブログ・X・寄稿</td><td>新しい情報が出たら更新</td></tr>
-      <tr><td>3</td><td>橘玲（日本の作家）</td><td>書籍・ブログ・X・寄稿</td><td>新しい情報が出たら更新</td></tr>
-      <tr><td>4</td><td>BBC（英国の公共放送）</td><td>最新ニュース</td><td>毎日3つ、日本語で</td></tr>
-    </tbody>
-  </table></div>
-</div>
-<div style="margin-top:14px"><div class="pbox">
-  <div class="ph"><span>プロンプト2：ユヴァル・ノア・ハラリのスペース</span><button type="button" data-copy="p1b">コピー</button></div>
-  <pre id="p1b">イスラエルの学者「ユヴァル・ノア・ハラリ」の書籍、ブログ、X、寄稿をスペースとしてまとめてください。常に新しいデーたが出たら更新して。</pre>
-</div></div>
-<div style="margin-top:12px"><div class="pbox">
-  <div class="ph"><span>プロンプト3：橘玲のスペース</span><button type="button" data-copy="p1c">コピー</button></div>
-  <pre id="p1c">作家「橘玲」さんの書籍、ブログ、X、寄稿をスペースとしてまとめてください。常に新しいデーたが出たら更新して。</pre>
-</div></div>
-<div style="margin-top:12px"><div class="pbox">
-  <div class="ph"><span>プロンプト4：BBCの最新情報を毎日届ける</span><button type="button" data-copy="p1d">コピー</button></div>
-  <pre id="p1d">英国メディア「BBC」の最新情報を日本語で毎日3つ知らせて。</pre>
-</div></div>
-<div class="grid2" style="margin-top:14px">
-  <div class="box a"><h3>うまく動かないとき</h3><ul>
-    <li>「毎朝7時に」など、届ける時刻を指定する</li>
-    <li>「新しいものがない日は、ないと知らせて」と書く</li>
-    <li>出典のURLを必ず付けさせる</li>
-  </ul></div>
-  <div class="box y"><h3>確認すること</h3><ul>
-    <li>本人の公式アカウント・公式サイトかどうか</li>
-    <li>寄稿は掲載元のメディアと日付</li>
-    <li>ニュースの翻訳は、見出しだけでなく本文の要点が合っているか</li>
   </ul></div>
 </div>
 
