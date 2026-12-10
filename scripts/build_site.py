@@ -31,19 +31,23 @@ def split_title(title: str) -> tuple[str, str, str]:
     return day, main.strip(), sub.strip()
 
 
+def is_summary(path: Path) -> bool:
+    return "_summary" in path.name
+
+
 def day_number(path: Path) -> int:
     """タイトルの「DayN」の N。ファイル名と Day がずれている旧ページにも対応する。"""
     m = re.match(r"Day\s*(\d+)", page_title(path))
     return int(m.group(1)) if m else -1
 
 
-def card(i: int, path: Path) -> str:
+def card(i: int, path: Path, color: str) -> str:
     href = "/" + html.escape(path.relative_to(DIST).as_posix())
     day, main, sub = split_title(page_title(path))
     badge = f'<span class="day">{html.escape(day)}</span>' if day else ""
     subline = f'<span class="sub"><span>{html.escape(sub)}</span></span>' if sub else ""
     return (
-        f'    <li><a class="card c-{COLORS[i % len(COLORS)]}" href="{href}" title="{html.escape(page_title(path))}">'
+        f'    <li><a class="card c-{color}{" is-summary" if is_summary(path) else ""}" href="{href}" title="{html.escape(page_title(path))}">'
         f'{badge}<span class="emoji">{EMOJIS[i % len(EMOJIS)]}</span>'
         f'<span class="ttl">{html.escape(main)}</span>{subline}'
         f'<span class="go">読む →</span></a></li>'
@@ -63,8 +67,11 @@ def main() -> None:
     # 色と絵文字は古い順の位置で決める（新しい資料が増えても既存カードの色が変わらない）
     color_index = {p: i for i, p in enumerate(pages)}
     # 表示は新しい順：タイトルの Day 番号が大きいものを先に、同じ Day ではまとめ（講義後に作る）を先に
-    pages.sort(key=lambda p: (day_number(p), "_summary" in p.name, color_index[p]), reverse=True)
-    items = "\n".join(card(color_index[p], p) for p in pages) or (
+    # 色は Day ごとに決める（同じ Day の資料・まとめ・補足資料は同じ色。まとめは CSS で薄くする）
+    days = sorted({day_number(p) for p in pages})
+    day_color = {d: COLORS[i % len(COLORS)] for i, d in enumerate(days)}
+    pages.sort(key=lambda p: (day_number(p), is_summary(p), color_index[p]), reverse=True)
+    items = "\n".join(card(color_index[p], p, day_color[day_number(p)]) for p in pages) or (
         '    <li class="empty">まだ資料はありません。</li>'
     )
 
@@ -123,9 +130,9 @@ def main() -> None:
     transition:transform .12s, box-shadow .12s; }}
   .card:hover, .card:focus-visible {{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--edge); outline:none; }}
   .card:active {{ transform:translate(3px,3px); box-shadow:1px 1px 0 var(--edge); }}
-  .card::before {{ content:""; position:absolute; inset:0 0 auto 0; height:10px; background:var(--c);
+  .card::before {{ content:""; position:absolute; inset:0 0 auto 0; height:10px; background:var(--cs, var(--c));
     border-bottom:3px solid var(--edge); }}
-  .day {{ align-self:flex-start; display:inline-block; background:var(--c); color:#fff; font-weight:800; font-size:.9rem;
+  .day {{ align-self:flex-start; display:inline-block; background:var(--cs, var(--c)); color:#fff; font-weight:800; font-size:.9rem;
     letter-spacing:.04em; border:2px solid var(--edge); border-radius:9px; padding:0 10px; transform:rotate(-4deg); margin-top:2px; }}
   .emoji {{ position:absolute; right:10px; top:16px; font-size:1.7rem; transform:rotate(8deg); }}
   .ttl {{ flex:none; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
@@ -147,6 +154,9 @@ def main() -> None:
   .c-pink {{ --c:var(--pink); --cb:var(--pink-bg); }} .c-orange {{ --c:var(--orange); --cb:var(--orange-bg); }}
   .c-yellow {{ --c:var(--yellow); --cb:var(--yellow-bg); }} .c-green {{ --c:var(--green); --cb:var(--green-bg); }}
   .c-blue {{ --c:var(--blue); --cb:var(--blue-bg); }} .c-purple {{ --c:var(--purple); --cb:var(--purple-bg); }}
+  /* 講義のまとめ：同じ Day の色を薄くする（ライトは白、ダークはカード色に寄せる） */
+  .card.is-summary {{ --cs:color-mix(in srgb, var(--c) 50%, var(--card)); }}
+  .card.is-summary .day {{ color:var(--ink); }}
   .empty {{ background:var(--card); border:3px dashed var(--muted); border-radius:22px; padding:20px; text-align:center; }}
 </style>
 </head>
