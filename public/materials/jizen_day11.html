@@ -227,7 +227,7 @@
   .hero { background:linear-gradient(135deg,#9b5cff 0%,#3d8bff 50%,#2bb673 100%); }
   .pbox { position:relative; background:var(--card); border:3px solid var(--edge); border-radius:18px; box-shadow:var(--shadow); overflow:hidden; }
   .pbox .ph { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px 6px 14px; background:var(--edge); color:#fff; font-weight:800; font-size:.85rem; }
-  .pbox button { font:inherit; font-size:.8rem; font-weight:800; cursor:pointer; background:var(--mark); color:#22202b; border:2px solid #fff; border-radius:999px; padding:2px 12px; }
+  .pbox button { flex:none; white-space:nowrap; font:inherit; font-size:.8rem; font-weight:800; cursor:pointer; background:var(--mark); color:#22202b; border:2px solid #fff; border-radius:999px; padding:2px 12px; }
   .pbox pre { margin:0; padding:12px 14px; white-space:pre-wrap; word-break:break-all; font-family:inherit; font-size:.9rem; line-height:1.75; }
   .time { display:inline-block; font-weight:800; background:var(--pink); color:#fff; border:2px solid var(--edge); border-radius:999px; padding:0 12px; margin-right:6px; }
   .route { display:grid; grid-template-columns:1fr auto 1fr auto 1fr auto 1fr; gap:8px; align-items:center; }
@@ -238,6 +238,10 @@
   .qlist { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; }
   .qlist li { background:var(--card); border:3px solid var(--edge); border-radius:14px; padding:8px 12px; box-shadow:3px 3px 0 var(--edge); font-size:.9rem; }
   .qlist li b { display:block; font-size:.78rem; color:var(--muted); }
+  .reflink { display:flex; align-items:center; gap:10px; margin-top:8px; padding:8px 14px; background:var(--pink-bg); color:var(--ink); text-decoration:none; border:3px solid var(--edge); border-radius:14px; box-shadow:3px 3px 0 var(--edge); font-size:.88rem; }
+  .reflink b { display:block; font-size:.95rem; }
+  .reflink .ic { flex:none; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:var(--pink); color:#fff; font-size:.9rem; border:2px solid var(--edge); }
+  .reflink .ar { margin-left:auto; font-weight:800; color:var(--muted); }
   .gen4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
   @media (max-width:760px) { .gen4 { grid-template-columns:1fr 1fr; } }
   .gen4 div { background:var(--card); border:3px solid var(--edge); border-radius:14px; padding:8px 10px; box-shadow:3px 3px 0 var(--edge); font-size:.84rem; }
@@ -285,6 +289,7 @@
   <div class="ph"><span>プロンプト2：ユヴァル・ノア・ハラリのスペース</span><button type="button" data-copy="p1b">コピー</button></div>
   <pre id="p1b">イスラエルの学者「ユヴァル・ノア・ハラリ」の書籍、ブログ、X、寄稿をスペースとしてまとめてください。常に新しいデーたが出たら更新して。</pre>
 </div></div>
+<a class="reflink" href="https://www.instagram.com/reel/DafwisjMdM8/" target="_blank" rel="noopener"><span class="ic">▶</span><span><b>参考動画（Instagram リール）</b>スペースにまとめる前に見ておく</span><span class="ar">↗</span></a>
 <div style="margin-top:12px"><div class="pbox">
   <div class="ph"><span>プロンプト3：BBCの最新情報を毎日届ける</span><button type="button" data-copy="p1d">コピー</button></div>
   <pre id="p1d">英国メディア「BBC」の最新情報を日本語で毎日3つ知らせて。</pre>
