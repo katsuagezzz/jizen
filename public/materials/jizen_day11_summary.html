@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Day11 講義のまとめ - エコーチェンバー・卒業生のワーホリ体験・AIで自分に合うワーホリを考える</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#fff8ee; --dots:#ffd9b8; --card:#ffffff; --ink:#22202b; --muted:#6c6878; --edge:#22202b;
+    --pink:#ff5c8a; --pink-bg:#ffe3ec; --orange:#ff8a3d; --orange-bg:#ffe9d9;
+    --yellow:#e0a800; --yellow-bg:#fff4cc; --green:#2bb673; --green-bg:#dcf7e8;
+    --blue:#3d8bff; --blue-bg:#e0edff; --purple:#9b5cff; --purple-bg:#efe4ff;
+    --mark:#ffe55c; --mark-pink:#ffc2d4; --shadow:4px 4px 0 var(--edge);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#1b1824; --dots:#2c2738; --card:#262233; --ink:#f4f1fa; --muted:#b2acc2; --edge:#0c0a12;
+      --pink-bg:#40202d; --orange-bg:#40291b; --yellow-bg:#3d3418; --green-bg:#173528;
+      --blue-bg:#1a2a45; --purple-bg:#2e2147; --mark:#7a6a12; --mark-pink:#7a2a44;
+    }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); line-height:1.85; font-size:16px;
+    font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    background-color:var(--bg);
+    background-image:radial-gradient(var(--dots) 1.5px, transparent 1.5px); background-size:22px 22px; }
+  .wrap { max-width:860px; margin:0 auto; padding:20px 16px 80px; }
+  .backlink { display:inline-block; font-weight:800; font-size:.9rem; color:var(--ink); text-decoration:none;
+    background:var(--card); border:2px solid var(--edge); border-radius:999px; padding:4px 14px; box-shadow:2px 2px 0 var(--edge); }
+
+  .hero { position:relative; margin:20px 0 28px; padding:32px 24px 28px; border:3px solid var(--edge); border-radius:28px;
+    background:linear-gradient(135deg,#9b5cff 0%,#3d8bff 50%,#2bb673 100%); color:#fff; box-shadow:6px 6px 0 var(--edge); overflow:hidden; }
+  .hero::after { content:""; position:absolute; right:-40px; top:-40px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.18); }
+  .hero .chip { display:inline-block; background:#fff; color:#22202b; font-weight:800; font-size:.8rem;
+    border:2px solid #22202b; border-radius:999px; padding:2px 12px; transform:rotate(-2deg); }
+  .hero h1 { font-size:clamp(1.7rem,6vw,2.5rem); line-height:1.3; margin:14px 0 6px; font-weight:800; text-shadow:3px 3px 0 rgba(34,32,43,.35); }
+  .hero p { margin:0; font-weight:700; }
+  .hero .emoji { position:absolute; right:22px; bottom:12px; font-size:3.2rem; transform:rotate(10deg); }
+  @media (max-width:600px) { .hero .emoji { top:12px; bottom:auto; right:12px; font-size:2.4rem; } .hero h1 { margin-top:22px; } }
+
+  .take { background:var(--card); border:3px solid var(--edge); border-radius:22px; padding:18px 20px; box-shadow:var(--shadow); margin-bottom:8px; }
+  .take h2 { margin:0 0 8px; font-size:1.15rem; font-weight:800; }
+  .take ol { margin:0; padding-left:1.4em; }
+  .take li { margin:6px 0; font-weight:700; }
+
+  .sec { display:flex; align-items:center; gap:10px; margin:44px 0 16px; }
+  .sec .icon { flex:none; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; font-size:1.5rem;
+    background:var(--card); border:3px solid var(--edge); box-shadow:3px 3px 0 var(--edge); }
+  .sec h2 { margin:0; font-size:clamp(1.2rem,4.5vw,1.55rem); font-weight:800; line-height:1.35;
+    background:linear-gradient(transparent 62%, var(--mark) 62%); padding:0 4px; }
+  .lead { margin:0 0 14px; }
+  .linkbtn { display:inline-flex; align-items:center; gap:6px; margin:0 0 18px; font-weight:800; color:var(--ink); text-decoration:none;
+    background:var(--card); border:3px solid var(--edge); border-radius:999px; padding:4px 16px; box-shadow:3px 3px 0 var(--edge); }
+  .linkbtn:hover { transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--edge); }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .box { background:var(--card); border:3px solid var(--edge); border-radius:22px; padding:16px 18px; box-shadow:var(--shadow); }
+  .box.wide { grid-column:1/-1; }
+  .box h3 { margin:0 0 6px; font-size:1.08rem; font-weight:800; display:flex; align-items:center; gap:8px; }
+  .box h3 .tag { font-size:.75rem; color:#fff; background:var(--c); border:2px solid var(--edge); border-radius:999px; padding:0 10px; white-space:nowrap; }
+  .box ul { margin:0; padding-left:1.2em; }
+  .box li { margin:4px 0; }
+  .box .note { margin:8px 0 0; font-size:.9rem; background:var(--cb); border-radius:12px; padding:6px 12px; }
+  .c-pink { --c:var(--pink); --cb:var(--pink-bg); } .c-orange { --c:var(--orange); --cb:var(--orange-bg); }
+  .c-yellow { --c:var(--yellow); --cb:var(--yellow-bg); } .c-green { --c:var(--green); --cb:var(--green-bg); }
+  .c-blue { --c:var(--blue); --cb:var(--blue-bg); } .c-purple { --c:var(--purple); --cb:var(--purple-bg); }
+
+  .em { font-weight:800; background:linear-gradient(transparent 55%, var(--mark-pink) 55%); padding:0 2px; }
+  .ul { font-weight:800; background:linear-gradient(transparent 55%, var(--mark) 55%); padding:0 2px; }
+
+  .flow { list-style:none; margin:0; padding:0; counter-reset:f; }
+  .flow > li { counter-increment:f; position:relative; background:var(--card); border:3px solid var(--edge); border-radius:18px;
+    padding:12px 16px 12px 58px; margin:0 0 16px; box-shadow:var(--shadow); }
+  .flow > li::before { content:counter(f); position:absolute; left:14px; top:12px; width:32px; height:32px; border-radius:10px;
+    background:var(--c,var(--blue)); color:#fff; font-weight:800; display:grid; place-items:center; border:2px solid var(--edge); transform:rotate(-6deg); }
+  .flow > li b.h { display:block; font-size:1.02rem; }
+  .flow > li ul { margin:4px 0 0; padding-left:1.2em; }
+
+  .chain { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:6px 0 14px; }
+  .chain span { background:var(--card); border:2px solid var(--edge); border-radius:999px; padding:2px 12px; font-weight:800; font-size:.92rem; }
+  .chain i { font-style:normal; font-weight:800; color:var(--muted); }
+
+  .md { background:#22202b; color:#f4f1fa; border:3px solid var(--edge); border-radius:16px; padding:14px 16px; margin:10px 0 0;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.88rem; line-height:1.7; white-space:pre-wrap; overflow-x:auto; }
+  .md .c { color:#ffc531; }
+
+  .qa { list-style:none; margin:0; padding:0; counter-reset:q; }
+  .qa > li { counter-increment:q; position:relative; background:var(--card); border:3px solid var(--edge); border-radius:18px;
+    padding:14px 16px 14px 62px; margin:0 0 16px; box-shadow:var(--shadow); }
+  .qa > li::before { content:"Q" counter(q); position:absolute; left:14px; top:14px; width:36px; height:36px; border-radius:10px;
+    background:var(--pink); color:#fff; font-weight:800; display:grid; place-items:center; border:2px solid var(--edge); transform:rotate(-6deg); font-size:.9rem; }
+  .qa .q { display:block; font-weight:800; font-size:1.02rem; }
+  .qa .ctx { display:block; font-size:.85rem; color:var(--muted); margin:2px 0 8px; }
+  .qa .a { display:block; background:var(--green-bg); border-radius:12px; padding:8px 12px; font-size:.93rem; }
+  .qa .a b.lb { color:var(--green); margin-right:4px; }
+  .mx { display:grid; grid-template-columns:auto 1fr 1fr; gap:6px; font-size:.88rem; margin-top:8px; }
+  .mx div { background:var(--card); border:2px solid var(--edge); border-radius:10px; padding:6px 10px; }
+  .mx .hd { background:transparent; border:none; font-weight:800; text-align:center; padding:2px; }
+  .mx .rh { background:transparent; border:none; font-weight:800; writing-mode:horizontal-tb; display:flex; align-items:center; }
+  .mx b { display:block; }
+  @media (max-width:600px) { .mx { grid-template-columns:4.5em 1fr 1fr; font-size:.8rem; } }
+  .logic { display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:stretch; margin-top:6px; }
+  .logic .vs { display:grid; place-items:center; font-weight:800; color:var(--muted); }
+  @media (max-width:600px) { .logic { grid-template-columns:1fr; } .logic .vs { padding:0; } }
+
+  .pills { display:flex; flex-wrap:wrap; align-items:center; gap:6px 4px; margin:6px 0; }
+  .pills .pl { background:var(--card); border:2px solid var(--edge); border-radius:12px; padding:3px 10px; font-size:.86rem; line-height:1.45; }
+  .pills .pl b { display:block; font-size:.9rem; } .pills .pl small { color:var(--muted); font-size:.76rem; }
+  .pills .pl.in { background:var(--green-bg); } .pills .pl.out { background:var(--orange-bg); } .pills .pl.me { background:var(--purple-bg); }
+  .pills .ar { font-weight:800; color:var(--muted); }
+  .sb { display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:stretch; }
+  .sb .vs { display:grid; place-items:center; font-weight:800; font-size:1.3rem; }
+  @media (max-width:600px) { .sb { grid-template-columns:1fr; } .sb .vs { padding:0; } }
+  .warn { background:var(--pink-bg); border:3px solid var(--edge); border-radius:22px; padding:16px 18px; box-shadow:var(--shadow); }
+  .warn h3 { margin:0 0 6px; font-weight:800; }
+  .warn ul { margin:0; padding-left:1.2em; }
+  .stat { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .stat .t { background:var(--card); border:3px solid var(--edge); border-radius:18px; padding:12px 16px; box-shadow:3px 3px 0 var(--edge); }
+  .stat .t small { display:block; font-size:.8rem; color:var(--muted); font-weight:700; }
+  .stat .t b { display:block; font-size:1.25rem; line-height:1.35; }
+  .stat .t span { font-size:.8rem; color:var(--muted); }
+  .steps { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; }
+  .steps span { background:var(--card); border:2px solid var(--edge); border-radius:999px; padding:2px 12px; font-weight:800; font-size:.88rem; }
+  .steps i { font-style:normal; color:var(--muted); font-weight:800; }
+
+  .hb { display:grid; grid-template-columns:9em 1fr; gap:4px 10px; align-items:center; margin:6px 0; font-size:.88rem; }
+  .hb .bar { display:flex; align-items:center; gap:8px; }
+  .hb .bar i { display:block; height:22px; border-radius:0 4px 4px 0; flex:none; min-width:3px; }
+  .hb .bar b { font-size:.84rem; white-space:nowrap; }
+  .tbl { width:100%; border-collapse:collapse; font-size:.88rem; background:var(--card); }
+  .tbl th, .tbl td { padding:8px 10px; border-bottom:1px dashed var(--muted); text-align:left; vertical-align:top; }
+  .tbl thead th { background:var(--edge); color:#fff; }
+  .tbl td:first-child { font-weight:800; white-space:nowrap; }
+  .tw { border:3px solid var(--edge); border-radius:18px; overflow:hidden; box-shadow:var(--shadow); }
+  .learn { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:600px) { .learn { grid-template-columns:1fr; } }
+  .learn .col { background:var(--card); border:3px solid var(--edge); border-radius:18px; padding:12px 14px; box-shadow:3px 3px 0 var(--edge); text-align:center; }
+  .learn .col h3 { margin:0 0 8px; font-size:1rem; }
+  .learn .nd { display:inline-block; border:2px solid var(--edge); border-radius:12px; padding:3px 12px; font-weight:800; font-size:.88rem; background:var(--yellow-bg); }
+  .learn .nd.b { background:var(--blue-bg); } .learn .nd.g { background:var(--green-bg); }
+  .learn .dn { color:var(--muted); font-weight:800; margin:2px 0; font-size:.85rem; }
+
+  .viz2 { background:var(--card); border:3px solid var(--edge); border-radius:22px; padding:14px 16px; box-shadow:var(--shadow); }
+  .viz2 h3 { margin:0 0 8px; font-size:1rem; font-weight:800; }
+  .viz2 svg { display:block; width:100%; max-width:520px; margin:0 auto; height:auto; }
+  .viz2 svg text { font-family:inherit; fill:var(--ink); }
+  .mail { background:#22202b; color:#f4f1fa; border:3px solid var(--edge); border-radius:16px; padding:12px 14px; font-size:.86rem; line-height:1.75; white-space:pre-wrap; }
+  .mail b { color:#ffc531; }
+  .hero { background:linear-gradient(135deg,#2bb673 0%,#3d8bff 55%,#9b5cff 100%); }
+  .tl4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .tl4 div { background:var(--card); border:3px solid var(--edge); border-radius:14px; padding:8px 10px; box-shadow:3px 3px 0 var(--edge); font-size:.86rem; }
+  .tl4 div b { display:block; font-size:.95rem; } .tl4 div small { display:block; color:var(--muted); font-weight:700; }
+  .tl4 div.now { background:var(--yellow-bg); }
+  @media (max-width:640px) { .tl4 { grid-template-columns:1fr 1fr; } }
+  .hero { background:linear-gradient(135deg,#9b5cff 0%,#3d8bff 50%,#2bb673 100%); }
+  .hb { display:grid; grid-template-columns:8em 1fr; gap:4px 10px; align-items:center; margin:6px 0; font-size:.88rem; }
+  .hb .bar { display:flex; align-items:center; gap:8px; }
+  .hb .bar i { display:block; height:20px; border-radius:0 4px 4px 0; flex:none; }
+  .hb .bar b { font-size:.84rem; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="backlink" href="/">← 実習Ⅰ Ⅱ 2D の一覧へ</a>
+
+<header class="hero">
+  <span class="chip">実習Ⅰ Ⅱ 2D ／ Day11　講義のまとめ</span>
+  <h1>Day11 講義のまとめ</h1>
+  <p>エコーチェンバーを抜ける・卒業生のワーキングホリデー体験・AIで自分に合うワーホリを考える</p>
+  <span class="emoji">🌏</span>
+</header>
+
+<a class="linkbtn" href="/materials/jizen_day11.html">📖 Day11の資料「ワーキングホリデーの実例」を開く</a>
+
+<div class="take">
+  <h2>🎯 要点</h2>
+  <ol>
+    <li>SNSはアルゴリズムで同じ情報・同じコミュニティばかり見せる（<b>エコーチェンバー</b>）。AIで<b>コミュニティの外の情報</b>が届くようにして抜け出す</li>
+    <li>社会に出ると、上司や顧客など違うコミュニティの人と話す。必要なのは<b>礼儀</b>と、話のネタになる<b>教養</b></li>
+    <li>卒業生ゲスト：オーストラリアと韓国でワーキングホリデーを使い、その間に日本の新卒の就職活動もオンラインで進めて内定を得た</li>
+    <li>ワーキングホリデーに行っても、<b>新卒として扱われなかった例はなかった</b>。卒業後すぐに就職しなくてもよい</li>
+    <li>AI講座：時給と物価、英語力と年収、就活への影響、当事者の体験談をAIで調べる。最後に<b>自分の経験から、ワーホリの可能性を3パターン</b>で出させる</li>
+  </ol>
+</div>
+
+<!-- ============ 1 ============ -->
+<div class="sec"><span class="icon">🔊</span><h2>エコーチェンバーを抜ける</h2></div>
+<div class="logic">
+  <div class="box c-pink"><h3>今の情報環境</h3><ul>
+    <li>テレビのような一方向のマスメディアの影響が小さくなった</li>
+    <li>SNSはアルゴリズムで、自分と同じような情報・コミュニティばかり表示する</li>
+    <li>同じ日本にいても、見ているニュースや知っている有名人が世代で全く違う</li>
+  </ul></div>
+  <div class="vs">→</div>
+  <div class="box c-green"><h3>社会に出ると</h3><ul>
+    <li>上司や顧客など、違うコミュニティの人と話して、ものを売る必要がある</li>
+    <li>必要なのは、礼儀（プロトコル）と、話のネタになる教養</li>
+    <li>地元・同じ学校の友人だけの情報では足りない</li>
+  </ul></div>
+</div>
+<div class="box c-yellow" style="margin-top:14px"><h3>AIで自分用の情報源を作る（ナレッジ・マッシュアップ）</h3>
+  <div class="chain" style="margin:4px 0 6px"><span>授業：大人が知っている教養の入口を知る</span><i>→</i><span>AI：自分の経験・性格（コンテキスト）× 教養</span><i>→</i><span>届く内容とタイミング（例：毎朝）を決めた自分用のメディア</span></div>
+  <p class="note">「明日会う55歳の事業部長と共通の話題を探して」とAIに聞くこともできる。その前提として、教養の入口を知っておく</p>
+</div>
+
+<h3 style="margin:22px 0 8px;font-size:1.05rem">当日のプロンプト（資料のプロンプト1〜3）</h3>
+<div class="tw"><table class="tbl">
+  <thead><tr><th>対象</th><th>なぜ選んだか</th></tr></thead>
+  <tbody>
+    <tr><td>橘玲（作家）</td><td>お金・ファイナンスに詳しい。本音に近い話</td></tr>
+    <tr><td>ユヴァル・ノア・ハラリ（歴史学者）</td><td>教養として、海外の人と話すときの共通の話題になる</td></tr>
+    <tr><td>BBC（英国の公共放送）</td><td>比較的中立で、記事を無料で読める（海外メディアは有料化が進んでいる）。英語のハードルはAIで日本語にして越える</td></tr>
+  </tbody>
+</table></div>
+
+<!-- ============ 2 ============ -->
+<div class="sec"><span class="icon">🎙️</span><h2>卒業生ゲスト：ワーキングホリデーの体験</h2></div>
+<p class="lead">ソウルからGoogle Meetで参加（25卒、ゼミ2期生）。卒業後、2か国でワーキングホリデーを使っている。</p>
+<div class="chain"><span>2025年3月 卒業</span><i>→</i><span>オーストラリア（約1年）</span><i>→</i><span>一時帰国：日本で内定</span><i>→</i><span>韓国（ソウル）</span><i>→</i><span>2027年4月 日本企業に入社</span></div>
+<p class="lead" style="font-size:.9rem">ワーキングホリデーは国ごとに使えるので、2か国目も使える。卒業前から「オーストラリア → 内定 → もう1か国 → 就職」と計画していた。</p>
+
+<div class="grid">
+  <div class="box c-orange"><h3>🇦🇺 オーストラリア：ビザと仕事</h3><ul>
+    <li>ビザはエージェントを使わず政府のサイトで自分で申請。支払いから<b>1週間以内</b>に許可が出た</li>
+    <li>仕事探しは、店に履歴書を配る（レジュメドロップ）→ 連絡 → 面接 → <b>トライアル</b>（2時間ほど試しに働く）</li>
+    <li>10軒ほど回り、3〜4軒から反応。カフェ（朝）と、和牛を使う高級焼肉店（夜）で働いた</li>
+    <li>仕事内容は単純作業が中心。日本でのフルタイムのような仕事をしたいなら、ワーホリ以外のビザを考える</li>
+  </ul></div>
+  <div class="box c-blue"><h3>🇦🇺 お金と生活</h3><ul>
+    <li>カフェの時給は約30豪ドル。土日・祝日は割増（例：土曜1.25倍、日曜1.5倍、祝日2倍前後）</li>
+    <li>家賃はメルボルンで月約13万円。地方は大きく安い</li>
+    <li>部屋はアプリで個人どうし契約するのが一般的。最初の1週間は安い宿に泊まって探す人が多い</li>
+    <li>アルバイトの競争が激しく、合わないとすぐシフトを減らされる・解雇されることもある</li>
+  </ul></div>
+  <div class="box c-green"><h3>🇦🇺 言葉と過ごし方</h3><ul>
+    <li>出発時のTOEICは約700点。語学学校には通わず現地で働いた</li>
+    <li>英語が苦手な人は、地方の農場で働くことが多い。語学学校はオーストラリアは高いので、先にフィリピン（セブ島）などで学ぶ人もいる</li>
+    <li>差別を感じることはほとんどなかった</li>
+    <li>タスマニア、ケアンズ、シドニー、エアーズロックなどを旅行。車を買って1年かけて回る人もいる</li>
+  </ul></div>
+</div>
+
+<div class="grid" style="margin-top:14px">
+  <div class="box c-purple"><h3>🇰🇷 韓国</h3><ul>
+    <li>申請は日本にある韓国の領事館で行う。そのため、オーストラリアから<b>一度日本に戻った</b></li>
+    <li>必要書類は、犯罪経歴証明書、1年間の活動計画書、健康診断書など。条件は2026年9月に変わったと聞いた（語学の条件が加わった可能性）</li>
+    <li>観光客向けの飲食店で働く。客とは英語・日本語、同僚とは韓国語</li>
+    <li>銀行口座や携帯電話の契約は韓国語ができると楽。英語ができれば生活はできる</li>
+  </ul></div>
+  <div class="box c-yellow"><h3>💼 日本での就職活動</h3><ul>
+    <li>27卒として、オーストラリアにいる間にオンラインの説明会・面接を受け、一時帰国して最終面接を受けた</li>
+    <li>卒業後3年以内は新卒として応募できる企業が多い</li>
+    <li>ワーホリの経験は前向きに受け止められた。「行ったから新卒扱いできない」という企業は1社もなかった</li>
+    <li>一番評価されたのは在学中の事業運営の経験。海外経験はそれに<b>上乗せ</b>する形で効いた</li>
+  </ul></div>
+  <div class="box c-pink"><h3>🧭 会社の選び方</h3><ul>
+    <li>2つの軸：<b>年収</b>を取るか、<b>ワークライフバランス</b>を取るか</li>
+    <li>年収の高い会社は残業も多い。定時で帰って生活を楽しめる会社を選んだ</li>
+    <li>オーストラリアでは午後3時ごろに仕事を切り上げる人も多く、その生活を見たことも影響した</li>
+    <li>売上の大半が海外の会社なので、将来の海外駐在の機会もある</li>
+  </ul></div>
+</div>
+
+<div class="box c-green" style="margin-top:14px"><h3>後輩へのアドバイス</h3>
+  <p style="margin:0">大学生のうちにできることは多い。ビジネスだけでなく、海外旅行、他大学の学生との交流、街で外国人観光客と仲良くなって英語を使うなど、大学の外に出て、悔いのないように過ごしてほしい。</p>
+</div>
+
+<!-- ============ 3 ============ -->
+<div class="sec"><span class="icon">🤖</span><h2>AI講座：自分に合うワーキングホリデーをAIで考える</h2></div>
+<p class="lead">プロンプトはNotionで配布。最初に前提を伝えてから聞く（秋山先生）。</p>
+<div class="box" style="margin-bottom:14px"><p style="margin:0"><b>前提の例：</b>「東京の大学2年生で、2029年3月卒業予定。ワーキングホリデーを進路の選択肢として調べています」</p></div>
+
+<div class="viz2 box" style="margin-bottom:14px">
+  <h3>時給と物価（講座で示された目安）</h3>
+  <div class="hb"><span>東京</span><span class="bar"><i style="width:31%;background:#b9b4c4"></i><b>約1,200円</b></span></div>
+  <div class="hb"><span>オーストラリア</span><span class="bar"><i style="width:70%;background:#eb6834"></i><b>約2,700円</b></span></div>
+  <p class="note">韓国は物価が高いが、時給は東京とあまり変わらない。体験談には「時給約1,500円、週25時間までの制限で収支をプラスにしにくい」という声もある</p>
+</div>
+
+<ul class="flow">
+  <li style="--c:var(--blue)"><b class="h">英語力・留学・ワーホリと年収の関係</b>英語力の高い人は50歳前後で年収の差が開く、という調査が見つかった（男性で約1.4倍、女性で約1.9倍。講座でAIが見つけた調査で、元の調査は未確認）。ワーホリと年収の関係を調べた調査は少ない</li>
+  <li style="--c:var(--green)"><b class="h">バイリンガル向けの就活</b>英語ができる人向けの就活イベントがある。主催者・時期・場所・参加条件を調べる</li>
+  <li style="--c:var(--orange)"><b class="h">休学してワーホリに行った場合の就活への影響</b>行く場合と行かない場合のスケジュールを並べる → 就活は1年ずれる。メリット：現地の収入で生活費をまかなえる。デメリット：休学中の在籍料、ビザ代、初期費用</li>
+  <li style="--c:var(--purple)"><b class="h">当事者の体験談</b>情報源はnoteとYouTubeが多い（X・Instagramはあまりヒットしなかった）。国はオーストラリア、韓国、英国、カナダ、ドイツ、アイルランド、ニュージーランドが多い。立場別（3年生で休学、社会人2年目など）に見ると参考にしやすい</li>
+  <li style="--c:var(--pink)"><b class="h">円安・物価・ビザ制度の影響</b>円安で、円で用意する初期費用は増える。一方、現地で外貨を稼いで使えば影響は小さい。オーストラリアのビザ代は値上げされた</li>
+</ul>
+
+<div class="box c-yellow" style="margin-top:6px"><h3>一番やってほしいプロンプト：自分の経験から考える</h3>
+  <p style="margin:0 0 8px">「これまでの私とのチャットから、私の特性と経験を推測して、根拠にしたやり取りと一緒に挙げて。そのうえで、ワーキングホリデーで何ができるかを3パターンで提案して」</p>
+  <div class="tw"><table class="tbl">
+    <thead><tr><th>パターン</th><th>内容</th><th>秋山先生の例</th></tr></thead>
+    <tbody>
+      <tr><td>A 過去の延長</td><td>今までの経験を現地で伸ばす</td><td>AIで作った英語吹き替えのショートドラマを現地の人に見てもらい、反応を記録する</td></tr>
+      <tr><td>B ジャンプアップ</td><td>ワーホリでなければ届かないところ</td><td>日本の作品を海外に届ける人になる</td></tr>
+      <tr><td>C まだ気づいていない可能性</td><td>経験の裏にある特性から導く</td><td>オーストラリアの大規模農業で、AIによる効率化に取り組む</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="box c-blue" style="margin-top:14px"><h3>次回</h3>
+  <p style="margin:0">ベトナムに拠点がある日本企業で働く卒業生（ゼミ1期生）が対面で参加。卒業後の働き方と海外の話を聞く。</p>
+</div>
+
+<!-- ============ 4 ============ -->
+<div class="sec"><span class="icon">❓</span><h2>授業で答えられなかった質問</h2></div>
+<p class="lead">講義中に出た問いのうち、教室で答えが出なかった（出にくかった）もの。下の「答えの例」は一つの考え方です。</p>
+<ol class="qa">
+  <li><span class="q">エコーチェンバーとは？</span>
+    <span class="ctx">「聞いたことある？」と聞かれたが、答えは出なかった</span>
+    <span class="a"><b class="lb">答え</b>反響室（エコーチェンバー）の中のように、自分と似た意見ばかりが返ってくる状態。SNSは閲覧履歴から好みを推測して似た投稿を表示するので、同じ意見が強化され、違う意見に触れにくくなる。好みの情報だけが表示される状態は「フィルターバブル」とも呼ばれる。</span></li>
+  <li><span class="q">BBCを知っている？</span>
+    <span class="ctx">「聞いたことある？」と聞かれ、反応は少なかった</span>
+    <span class="a"><b class="lb">答え</b>英国放送協会（British Broadcasting Corporation）。1922年に設立された英国の公共放送で、主に受信料で運営される。日本のNHKも、受信料で運営する公共放送という点で同じ仕組み。BBCのニュースサイト（bbc.com）は日本からも無料で読める。</span></li>
+  <li><span class="q">卒業後すぐに就職しなくても、新卒として応募できる？</span>
+    <span class="ctx">ゲストが「卒業後3年以内は新卒扱い」と話したが、根拠の説明はなかった</span>
+    <span class="a"><b class="lb">答え</b>厚生労働省の指針（青少年雇用機会確保指針）が、卒業後少なくとも3年間は新卒として応募できるよう企業に求めている。法的な義務ではないため、実際の扱いは企業ごとに違う。応募する企業の募集要項で「既卒可」などを確認する。</span></li>
+  <li><span class="q">オーストラリアの「トライアル」は無給でもいい？</span>
+    <span class="ctx">ゲストが「2時間ほど無料で働く」と説明した</span>
+    <span class="a"><b class="lb">答え</b>オーストラリアの公正労働オンブズマン（Fair Work Ombudsman）によると、無給にできるのは、仕事に必要な技能を見せるための短時間の試しの作業に限られる。それを超えて実際に店の仕事をした場合は、給料を払う必要がある。長時間の無給トライアルを求められたら注意する。</span></li>
+</ol>
+
+<div class="box c-yellow" style="margin-top:6px">
+  <h3>考えてみよう</h3>
+  <p style="margin:0">AI講座の「自分の経験から考える」プロンプトを、自分のAIで実行してみよう。A（過去の延長）・B（ジャンプアップ）・C（まだ気づいていない可能性）のうち、一番意外だったものは何か。</p>
+</div>
+
+</div>
+</body>
+</html>
