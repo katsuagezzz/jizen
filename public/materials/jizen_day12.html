@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Day12 ベトナムで働く - ベトナムの経済・日本とのつながり・卒業生の体験</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --bg:#fff8ee; --dots:#ffd9b8; --card:#ffffff; --ink:#22202b; --muted:#6c6878; --edge:#22202b;
+    --pink:#ff5c8a; --pink-bg:#ffe3ec; --orange:#ff8a3d; --orange-bg:#ffe9d9;
+    --yellow:#e0a800; --yellow-bg:#fff4cc; --green:#2bb673; --green-bg:#dcf7e8;
+    --blue:#3d8bff; --blue-bg:#e0edff; --purple:#9b5cff; --purple-bg:#efe4ff;
+    --mark:#ffe55c; --mark-pink:#ffc2d4; --shadow:4px 4px 0 var(--edge);
+    --old:#9b5cff; --new:#ff8a3d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#1b1824; --dots:#2c2738; --card:#262233; --ink:#f4f1fa; --muted:#b2acc2; --edge:#0c0a12;
+      --pink-bg:#40202d; --orange-bg:#40291b; --yellow-bg:#3d3418; --green-bg:#173528;
+      --blue-bg:#1a2a45; --purple-bg:#2e2147; --mark:#7a6a12; --mark-pink:#7a2a44;
+    }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); line-height:1.8; font-size:16px;
+    font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    background-color:var(--bg);
+    background-image:radial-gradient(var(--dots) 1.5px, transparent 1.5px); background-size:22px 22px; }
+  .wrap { max-width:900px; margin:0 auto; padding:20px 16px 80px; }
+  .backlink { display:inline-block; font-weight:800; font-size:.9rem; color:var(--ink); text-decoration:none;
+    background:var(--card); border:2px solid var(--edge); border-radius:999px; padding:4px 14px; box-shadow:2px 2px 0 var(--edge); }
+
+  .hero { position:relative; margin:20px 0 28px; padding:32px 24px 28px; border:3px solid var(--edge); border-radius:28px;
+    background:linear-gradient(135deg,#9b5cff 0%,#3d8bff 50%,#2bb673 100%); color:#fff; box-shadow:6px 6px 0 var(--edge); overflow:hidden; }
+  .hero::after { content:""; position:absolute; right:-40px; top:-40px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.18); }
+  .hero .chip { display:inline-block; background:#fff; color:#22202b; font-weight:800; font-size:.8rem;
+    border:2px solid #22202b; border-radius:999px; padding:2px 12px; transform:rotate(-2deg); }
+  .hero h1 { font-size:clamp(1.7rem,6vw,2.5rem); line-height:1.3; margin:14px 0 6px; font-weight:800; text-shadow:3px 3px 0 rgba(34,32,43,.35); }
+  .hero p { margin:0; font-weight:700; }
+  .hero .emoji { position:absolute; right:22px; bottom:12px; font-size:3.2rem; transform:rotate(10deg); }
+  @media (max-width:600px) { .hero .emoji { top:12px; bottom:auto; right:12px; font-size:2.4rem; } .hero h1 { margin-top:22px; } }
+
+  .intro { background:var(--card); border:3px solid var(--edge); border-radius:22px; padding:18px 20px; box-shadow:var(--shadow); }
+  .intro p { margin:0 0 8px; } .intro p:last-child { margin:0; }
+
+  .sec { display:flex; align-items:center; gap:10px; margin:44px 0 16px; }
+  .sec .icon { flex:none; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; font-size:1.5rem;
+    background:var(--card); border:3px solid var(--edge); box-shadow:3px 3px 0 var(--edge); }
+  .sec h2 { margin:0; font-size:clamp(1.2rem,4.5vw,1.55rem); font-weight:800; line-height:1.35;
+    background:linear-gradient(transparent 62%, var(--mark) 62%); padding:0 4px; }
+
+  /* 問い */
+  .qs { list-style:none; margin:0; padding:0; counter-reset:q; }
+  .qs li { counter-increment:q; position:relative; background:var(--card); border:3px solid var(--edge); border-radius:18px;
+    padding:14px 16px 14px 62px; margin:0 0 14px; box-shadow:var(--shadow); font-weight:700; }
+  .qs li::before { content:"Q" counter(q); position:absolute; left:14px; top:14px; width:36px; height:36px; border-radius:10px;
+    background:var(--pink); color:#fff; font-weight:800; display:grid; place-items:center; border:2px solid var(--edge); transform:rotate(-6deg); font-size:.9rem; }
+  .qs li span { display:block; font-weight:400; font-size:.9rem; color:var(--muted); margin-top:4px; }
+
+  .then { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+  .box { background:var(--card); border:3px solid var(--edge); border-radius:22px; padding:16px 18px; box-shadow:var(--shadow); }
+  .box h3 { margin:0 0 6px; font-size:1.05rem; font-weight:800; }
+  .box ul { margin:0; padding-left:1.2em; }
+  .box.old { background:var(--purple-bg); } .box.new { background:var(--orange-bg); }
+
+  .em { font-weight:800; background:linear-gradient(transparent 55%, var(--mark-pink) 55%); padding:0 2px; }
+  .src { font-size:.82rem; color:var(--muted); line-height:1.7; }
+  .src a { color:var(--blue); word-break:break-all; }
+  .src ul { padding-left:1.2em; }
+  .rank2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin-top:6px; }
+  .rk { background:var(--card); border:3px solid var(--edge); border-radius:22px; box-shadow:var(--shadow); overflow:hidden; }
+  .rk h3 { margin:0; padding:10px 16px; color:#fff; font-size:1rem; font-weight:800; }
+  .rk.o h3 { background:var(--old); } .rk.n h3 { background:var(--new); }
+  .rk ol { list-style:none; margin:0; padding:6px 0; counter-reset:r; }
+  .rk li { counter-increment:r; display:flex; align-items:baseline; gap:8px; padding:5px 16px; border-bottom:1px dashed var(--muted); font-size:.95rem; }
+  .rk li:last-child { border-bottom:none; }
+  .rk li::before { content:counter(r); flex:none; width:1.6em; font-weight:800; color:var(--muted); }
+  .rk li .nm { flex:1; } .rk li .mc { font-weight:800; white-space:nowrap; }
+  .rk li.jp .nm::after { content:"日本"; margin-left:6px; font-size:.7rem; font-weight:800; color:#fff; background:#e60033; border-radius:6px; padding:0 6px; vertical-align:1px; }
+  .rk .tot { background:var(--yellow-bg); padding:10px 16px; font-weight:800; border-top:2px solid var(--edge); }
+  .rk .tot b { font-size:1.25rem; }
+  .big { text-align:center; margin:16px 0 4px; font-weight:800; font-size:1.05rem; }
+  .big b { font-size:1.6rem; background:linear-gradient(transparent 55%, var(--mark-pink) 55%); padding:0 4px; }
+  .em { font-weight:800; background:linear-gradient(transparent 55%, var(--mark-pink) 55%); padding:0 2px; }
+  .src { font-size:.82rem; color:var(--muted); line-height:1.7; }
+  .src a { color:var(--blue); word-break:break-all; }
+  .src ul { padding-left:1.2em; }
+
+  .box { background:var(--card); border:3px solid var(--edge); border-radius:22px; padding:16px 18px; box-shadow:var(--shadow); }
+  .box h3 { margin:0 0 6px; font-size:1.05rem; font-weight:800; }
+  .box p { margin:0 0 6px; } .box p:last-child { margin:0; }
+  .box ul { margin:0; padding-left:1.2em; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+  .box.a { background:var(--blue-bg); } .box.b { background:var(--green-bg); } .box.y { background:var(--yellow-bg); } .box.p { background:var(--pink-bg); }
+  .tag { display:inline-block; font-size:.75rem; font-weight:800; border:2px solid var(--edge); border-radius:999px; padding:0 10px; margin-right:6px; background:var(--card); }
+
+
+  .lead2 { margin:0 0 14px; }
+  .note2 { font-size:.82rem; color:var(--muted); margin:8px 2px 0; line-height:1.6; }
+  .viz { background:var(--card); border:3px solid var(--edge); border-radius:22px; padding:14px 16px; box-shadow:var(--shadow);
+    --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s0:#b9b4c4; --grid:#e4e1ea; }
+  @media (prefers-color-scheme: dark) { .viz { --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s0:#5c566b; --grid:#3a3546; } }
+  .viz h3 { margin:0 0 8px; font-size:1rem; font-weight:800; }
+  .viz svg { display:block; width:100%; max-width:560px; margin:0 auto; height:auto; }
+  .viz svg.tri { max-width:420px; }
+  .viz svg text { font-family:inherit; fill:var(--ink); }
+  .viz svg .mu { fill:var(--muted); }
+  .lg { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.82rem; font-weight:700; margin-top:6px; }
+  .lg i { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:4px; }
+  .hb { display:grid; grid-template-columns:11em 1fr; gap:4px 10px; align-items:center; margin:5px 0; font-size:.86rem; }
+  .hb .bar { display:flex; align-items:center; gap:8px; }
+  .hb .bar i { display:block; height:20px; border-radius:0 4px 4px 0; flex:none; }
+  .hb .bar b { font-size:.82rem; white-space:nowrap; }
+  @media (max-width:600px) { .hb { grid-template-columns:7.5em 1fr; font-size:.78rem; } }
+  .tbl { width:100%; border-collapse:collapse; font-size:.85rem; }
+  .tbl th, .tbl td { padding:7px 8px; border-bottom:1px dashed var(--muted); text-align:left; vertical-align:top; }
+  .tbl thead th { background:var(--edge); color:#fff; white-space:nowrap; }
+  .tbl td:first-child { font-weight:800; white-space:nowrap; }
+  .tw { border:3px solid var(--edge); border-radius:18px; overflow:hidden; box-shadow:var(--shadow); background:var(--card); }
+  .scroll { overflow-x:auto; }
+  .types { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+  .types .t { background:var(--card); border:3px solid var(--edge); border-radius:16px; padding:10px 12px; box-shadow:3px 3px 0 var(--edge); }
+  .types .t b { display:block; } .types .t span { font-size:.84rem; color:var(--muted); display:block; }
+  .tl { list-style:none; margin:0; padding:0 0 0 22px; border-left:4px solid var(--edge); }
+  .tl li { position:relative; margin:0 0 10px; padding:6px 12px; background:var(--card); border:3px solid var(--edge); border-radius:14px; box-shadow:3px 3px 0 var(--edge); font-size:.88rem; }
+  .tl li::before { content:""; position:absolute; left:-35px; top:12px; width:16px; height:16px; border-radius:50%; background:var(--blue); border:3px solid var(--edge); }
+  .tl .yr { font-weight:800; color:var(--blue); margin-right:6px; }
+  .tl li.re::before { background:var(--pink); } .tl li.re .yr { color:var(--pink); }
+  .flowt td:nth-child(2) { white-space:nowrap; font-weight:800; color:var(--muted); }
+
+  .three { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  @media (max-width:700px) { .three { grid-template-columns:1fr; } }
+  .three .t { background:var(--card); border:3px solid var(--edge); border-radius:18px; padding:12px 14px; box-shadow:3px 3px 0 var(--edge); }
+  .three .t b { display:block; font-size:1.02rem; } .three .t small { display:block; color:var(--muted); font-size:.8rem; margin:2px 0 6px; }
+  .three .t ul { margin:0; padding-left:1.1em; font-size:.86rem; }
+  .flowbox { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:8px; align-items:center; }
+  .flowbox .nd { background:var(--card); border:3px solid var(--edge); border-radius:14px; padding:10px 12px; box-shadow:3px 3px 0 var(--edge); font-size:.86rem; }
+  .flowbox .nd b { display:block; font-size:.95rem; margin-bottom:2px; }
+  .flowbox .ar { font-weight:800; color:var(--muted); font-size:1.3rem; text-align:center; }
+  @media (max-width:640px) {
+    .tbl.cards thead { display:none; }
+    .tbl.cards tr { display:block; border-bottom:2px solid var(--edge); padding:6px 0; }
+    .tbl.cards td { display:block; border:none; padding:2px 12px; white-space:normal; }
+    .tbl.cards td:first-child { padding-top:6px; }
+    .tbl.cards td:not(:first-child)::before { content:attr(data-label) "："; font-weight:800; color:var(--muted); }
+    .tw.scroll:has(.cards) { overflow:visible; }
+  }
+
+  .hero { background:linear-gradient(135deg,#2bb673 0%,#3d8bff 55%,#9b5cff 100%); }
+  .pbox { position:relative; background:var(--card); border:3px solid var(--edge); border-radius:18px; box-shadow:var(--shadow); overflow:hidden; }
+  .pbox .ph { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px 6px 14px; background:var(--edge); color:#fff; font-weight:800; font-size:.85rem; }
+  .pbox button { font:inherit; font-size:.8rem; font-weight:800; cursor:pointer; background:var(--mark); color:#22202b; border:2px solid #fff; border-radius:999px; padding:2px 12px; }
+  .pbox pre { margin:0; padding:12px 14px; white-space:pre-wrap; word-break:break-all; font-family:inherit; font-size:.84rem; line-height:1.7; }
+  .pbox.long pre { font-size:.82rem; }
+  .steps { list-style:none; margin:0; padding:0; counter-reset:s; display:grid; gap:10px; }
+  .steps li { counter-increment:s; position:relative; background:var(--card); border:3px solid var(--edge); border-radius:16px; padding:10px 14px 10px 54px; box-shadow:3px 3px 0 var(--edge); font-size:.92rem; }
+  .steps li::before { content:counter(s); position:absolute; left:12px; top:10px; width:30px; height:30px; border-radius:50%; background:var(--blue); color:#fff; font-weight:800; display:grid; place-items:center; border:2px solid var(--edge); }
+  .steps li b { display:block; }
+  .sample { display:block; max-width:360px; margin:0 auto; text-align:center; text-decoration:none; color:var(--muted); font-size:.8rem; font-weight:700; }
+  .sample img { display:block; width:100%; height:auto; border:3px solid var(--edge); border-radius:14px; box-shadow:3px 3px 0 var(--edge); margin-bottom:4px; }
+  .parts { list-style:none; margin:12px auto 0; padding:0; max-width:560px; font-size:.86rem; }
+  .parts li { padding:3px 0; border-bottom:1px dashed var(--muted); } .parts li b { color:var(--blue); margin-right:6px; }
+  .mock { background:var(--card); border:3px solid var(--edge); border-radius:18px; box-shadow:var(--shadow); padding:14px 16px; font-size:.86rem; }
+  .mock .meta { font-size:.75rem; color:var(--muted); font-weight:700; }
+  .mock h4 { margin:2px 0 10px; font-size:1.05rem; font-weight:800; line-height:1.4; }
+  .mock .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width:640px) { .mock .two { grid-template-columns:1fr; } }
+  .mock .f { border-left:4px solid var(--s3, #1baf7a); background:var(--green-bg); border-radius:10px; padding:8px 10px; }
+  .mock .t { border-left:4px solid var(--orange); background:var(--orange-bg); border-radius:10px; padding:8px 10px; }
+  .mock .f b, .mock .t b { display:block; font-size:.78rem; }
+  .mock ul { margin:8px 0 0; padding-left:1.2em; }
+  .axes { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+  .axes .ax { background:var(--card); border:3px solid var(--edge); border-radius:16px; padding:10px 12px; box-shadow:3px 3px 0 var(--edge); text-align:center; }
+  .axes .ax .e { font-size:1.6rem; display:block; }
+  .axes .ax b { display:block; } .axes .ax span { font-size:.8rem; color:var(--muted); display:block; line-height:1.5; }
+  .flow3 { display:grid; grid-template-columns:1.1fr auto 1fr auto 1fr; gap:8px; align-items:center; }
+  .flow3 .col { display:grid; gap:6px; }
+  .flow3 .nd { background:var(--card); border:3px solid var(--edge); border-radius:14px; padding:8px 10px; box-shadow:3px 3px 0 var(--edge); font-size:.84rem; }
+  .flow3 .nd b { display:block; font-size:.92rem; }
+  .flow3 .nd.ai { background:var(--purple-bg); text-align:center; } .flow3 .nd.me { background:var(--yellow-bg); text-align:center; }
+  .flow3 .ar { font-weight:800; color:var(--muted); font-size:1.3rem; text-align:center; }
+  @media (max-width:700px) { .flow3 { grid-template-columns:1fr; } .flow3 .ar { transform:rotate(90deg); } }
+  .chk { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+  .chk li { background:var(--card); border:3px solid var(--edge); border-radius:14px; padding:8px 12px 8px 42px; position:relative; box-shadow:3px 3px 0 var(--edge); font-size:.9rem; }
+  .chk li::before { content:"✓"; position:absolute; left:12px; top:8px; width:22px; height:22px; border-radius:6px; background:var(--green); color:#fff; font-weight:800; display:grid; place-items:center; font-size:.8rem; border:2px solid var(--edge); }
+  .chk li span { display:block; font-size:.82rem; color:var(--muted); }
+
+  .hero { background:linear-gradient(135deg,#3d8bff 0%,#2bb673 55%,#e0a800 100%); }
+  .req { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; }
+  .req .r { background:var(--card); border:3px solid var(--edge); border-radius:16px; padding:10px 12px; box-shadow:3px 3px 0 var(--edge); }
+  .req .r .e { font-size:1.5rem; } .req .r b { display:block; } .req .r span { display:block; font-size:.84rem; color:var(--muted); line-height:1.55; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 10px; }
+  .chips span { background:var(--card); border:2px solid var(--edge); border-radius:999px; padding:1px 10px; font-size:.82rem; font-weight:700; }
+  .chips span.new { background:var(--yellow-bg); }
+  .rg { font-weight:800; font-size:.9rem; margin:8px 0 2px; }
+  .steps { list-style:none; margin:0; padding:0; counter-reset:s; display:grid; gap:10px; }
+  .steps li { counter-increment:s; position:relative; background:var(--card); border:3px solid var(--edge); border-radius:16px; padding:10px 14px 10px 54px; box-shadow:3px 3px 0 var(--edge); font-size:.92rem; }
+  .steps li::before { content:counter(s); position:absolute; left:12px; top:10px; width:30px; height:30px; border-radius:50%; background:var(--blue); color:#fff; font-weight:800; display:grid; place-items:center; border:2px solid var(--edge); }
+  .steps li b { display:block; } .steps li small { display:block; color:var(--muted); font-size:.8rem; margin-top:2px; }
+  .kpi { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+  .kpi div { background:var(--card); border:3px solid var(--edge); border-radius:16px; padding:10px 12px; box-shadow:3px 3px 0 var(--edge); }
+  .kpi small { display:block; font-size:.78rem; color:var(--muted); font-weight:700; } .kpi b { display:block; font-size:1.35rem; line-height:1.3; } .kpi span { font-size:.78rem; color:var(--muted); }
+  .lg3 { display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:stretch; }
+  @media (max-width:640px) { .lg3 { grid-template-columns:1fr; } .lg3 .ar { transform:rotate(90deg); } }
+  .lg3 .col { border:3px solid var(--edge); border-radius:16px; padding:12px 14px; box-shadow:3px 3px 0 var(--edge); }
+  .lg3 .col.th { background:var(--purple-bg); } .lg3 .col.wh { background:var(--orange-bg); }
+  .lg3 .col small { display:block; font-weight:800; color:var(--muted); font-size:.78rem; }
+  .lg3 .col b { display:block; font-size:1.1rem; margin-bottom:4px; }
+  .lg3 .col ul { margin:0; padding-left:1.2em; font-size:.88rem; }
+  .lg3 .ar { display:grid; place-items:center; font-size:1.6rem; font-weight:800; color:var(--muted); }
+  .gen { list-style:none; margin:0; padding:0 0 0 22px; border-left:4px solid var(--edge); }
+  .gen li { position:relative; margin:0 0 10px; padding:8px 12px; background:var(--card); border:3px solid var(--edge); border-radius:14px; box-shadow:3px 3px 0 var(--edge); font-size:.88rem; }
+  .gen li::before { content:""; position:absolute; left:-35px; top:14px; width:16px; height:16px; border-radius:50%; background:var(--purple); border:3px solid var(--edge); }
+  .gen li .y { font-weight:800; color:var(--purple); margin-right:6px; }
+  .gen li b { margin-right:4px; }
+  .golink { display:inline-flex; align-items:center; gap:6px; margin-top:12px; font-weight:800; color:var(--ink); text-decoration:none; background:var(--card); border:3px solid var(--edge); border-radius:999px; padding:6px 16px; box-shadow:3px 3px 0 var(--edge); }
+  .yr { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  @media (max-width:640px) { .yr { grid-template-columns:1fr; } }
+  .yr div { border:3px solid var(--edge); border-radius:14px; padding:8px 10px; background:var(--card); box-shadow:3px 3px 0 var(--edge); font-size:.86rem; }
+  .yr div b { display:block; font-size:1rem; }
+  .yr .y1 { background:var(--blue-bg); } .yr .y2 { background:var(--green-bg); } .yr .y3 { background:var(--orange-bg); }
+
+  .hero { background:linear-gradient(135deg,#e0a800 0%,#2bb673 50%,#3d8bff 100%); }
+  .pbox { position:relative; background:var(--card); border:3px solid var(--edge); border-radius:18px; box-shadow:var(--shadow); overflow:hidden; }
+  .pbox .ph { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px 6px 14px; background:var(--edge); color:#fff; font-weight:800; font-size:.85rem; }
+  .pbox button { flex:none; white-space:nowrap; font:inherit; font-size:.8rem; font-weight:800; cursor:pointer; background:var(--mark); color:#22202b; border:2px solid #fff; border-radius:999px; padding:2px 12px; }
+  .pbox pre { margin:0; padding:12px 14px; white-space:pre-wrap; word-break:break-all; font-family:inherit; font-size:.9rem; line-height:1.75; }
+  .qlist { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; }
+  .qlist li { background:var(--card); border:3px solid var(--edge); border-radius:14px; padding:8px 12px; box-shadow:3px 3px 0 var(--edge); font-size:.9rem; }
+  .qlist li b { display:block; font-size:.78rem; color:var(--muted); }
+  .time { display:inline-block; font-weight:800; background:var(--pink); color:#fff; border:2px solid var(--edge); border-radius:999px; padding:0 12px; margin-right:6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="backlink" href="/">← 実習Ⅰ Ⅱ 2D の一覧へ</a>
+
+<header class="hero">
+  <span class="chip">Day12</span>
+  <h1>ベトナムで働く</h1>
+  <p>ベトナムの経済・日本とのつながり・卒業生の体験</p>
+  <span class="emoji">🇻🇳</span>
+</header>
+
+<div class="intro">
+  <p>Day10・Day11はワーキングホリデー（休暇を目的に海外に住む）。Day12は、日本企業の海外拠点で<b>働く</b>という形を、ベトナムで働く卒業生の話から考える。</p>
+  <p>この回の内容：①海外で働く3つの形　②ベトナムの基本データ　③日本とベトナムのつながり　④ゲスト：ベトナムで働く卒業生　⑤AIで調べるプロンプト</p>
+</div>
+
+<!-- ============ 1 ============ -->
+<div class="sec"><span class="icon">🧭</span><h2>海外で働く3つの形</h2></div>
+<div class="tw scroll"><table class="tbl cards">
+  <thead><tr><th>形</th><th>採用</th><th>期間</th><th>特徴</th></tr></thead>
+  <tbody>
+    <tr><td>ワーキングホリデー</td><td>現地で仕事を探す</td><td>原則1年（30歳まで）</td><td>休暇が目的。仕事はアルバイトが中心（Day10・Day11）</td></tr>
+    <tr><td>駐在・出張</td><td>日本の会社に入社</td><td>数か月〜数年</td><td>日本の給与に海外手当が付くことが多い。行き先・時期は会社が決める</td></tr>
+    <tr><td>現地採用</td><td>現地の会社・拠点に直接入社</td><td>契約による</td><td>給与は現地の水準が基準。住む国を自分で選べる</td></tr>
+  </tbody>
+</table></div>
+<p class="note2">手当や待遇は会社ごとに違う。応募先の募集要項で確認する。</p>
+
+<!-- ============ 2 ============ -->
+<div class="sec"><span class="icon">📊</span><h2>ベトナムの基本データ</h2></div>
+<div class="kpi">
+  <div><small>人口</small><b>約1億160万人</b><span>2025年。日本（約1億2,000万人）に近い</span></div>
+  <div><small>実質GDP成長率</small><b>約8.0%</b><span>2025年。2026年の政府目標は10%以上</span></div>
+  <div><small>1人当たりGDP</small><b>約4,800〜5,000ドル</b><span>2025年（出典で差あり）</span></div>
+  <div><small>最低賃金（都市部）</small><b>月531万ドン</b><span>2026年1月から（前年比7.2%増）。日本円で約3万円（概算）</span></div>
+</div>
+<p class="note2">最低賃金は地域ごとに4段階あり、ハノイ・ホーチミンなどの都市部が最も高い（第1地域）。2027年1月からは月570万ドンに上がる予定。円換算は為替で変わる。</p>
+
+<!-- ============ 3 ============ -->
+<div class="sec"><span class="icon">🤝</span><h2>日本とベトナムのつながり</h2></div>
+<div class="kpi">
+  <div><small>ベトナムの日系企業の拠点</small><b>2,990拠点</b><span>外務省、2025年調査</span></div>
+  <div><small>現地の日本商工会議所の会員</small><b>2,117社</b><span>3つの商工会議所の合計、2026年7月</span></div>
+  <div><small>ベトナムに住む日本人</small><b>16,636人</b><span>2025年10月時点</span></div>
+  <div><small>日本に住むベトナム人</small><b>681,100人</b><span>2025年末。国籍別で2位</span></div>
+</div>
+<div class="viz" style="margin-top:16px">
+  <h3>図1　日本に住む外国人の国籍別人数（上位5、2025年末）</h3>
+  <div class="hb"><span>中国</span><span class="bar"><i style="width:70.0%;background:var(--s0)"></i><b>930,428人</b></span></div><div class="hb"><span>ベトナム</span><span class="bar"><i style="width:51.2%;background:var(--s2)"></i><b>681,100人</b></span></div><div class="hb"><span>韓国</span><span class="bar"><i style="width:30.6%;background:var(--s0)"></i><b>407,341人</b></span></div><div class="hb"><span>フィリピン</span><span class="bar"><i style="width:26.8%;background:var(--s0)"></i><b>356,579人</b></span></div><div class="hb"><span>ネパール</span><span class="bar"><i style="width:22.6%;background:var(--s0)"></i><b>300,992人</b></span></div>
+  <p class="note2">日本に住む外国人は合計412万5,395人。ベトナムは中国に次いで多い（出入国在留管理庁）。</p>
+</div>
+<div class="grid2" style="margin-top:14px">
+  <div class="box b"><h3>ベトナムに進出した日本企業の状況</h3><ul>
+    <li>2025年に黒字を見込む企業は67.5%（2009年以降で最多）</li>
+    <li>事業を拡大したい企業の割合は、2年連続でASEANの中で最も高い</li>
+  </ul><p class="note2" style="margin:6px 0 0">ジェトロ「海外進出日系企業実態調査」（2025年度、回答906社）</p></div>
+  <div class="box y"><h3>課題</h3><ul>
+    <li>人材の採用が難しくなっている</li>
+    <li>最低賃金が毎年上がり、人件費が上昇している</li>
+  </ul></div>
+</div>
+
+<!-- ============ 4 ============ -->
+<div class="sec"><span class="icon">🎙️</span><h2>ゲスト：ベトナムで働く卒業生</h2></div>
+<div class="box b">
+  <h3>ゼミ1期生（社会人2〜3年目）　教室で対面参加</h3>
+  <p style="margin:0">ベトナムに拠点がある日本企業で働き、日本とベトナムを行き来している。インターン、実際の仕事、海外での働き方について話を聞く。</p>
+</div>
+<h3 style="margin:22px 0 8px;font-size:1.05rem">聞いてみたいこと（質問の例）</h3>
+<ul class="qlist">
+  <li><b>就職</b>どうやって今の会社を選んだか。在学中のインターンは役に立ったか</li>
+  <li><b>仕事</b>ベトナムの拠点で、どんな仕事をしているか</li>
+  <li><b>働き方</b>日本とベトナムをどのくらいの頻度で行き来しているか</li>
+  <li><b>言葉</b>仕事で使う言葉は何語か。ベトナム語は必要か</li>
+  <li><b>生活</b>ベトナムの物価・食事・住まいはどうか</li>
+  <li><b>人</b>ベトナムの同僚と働いて、日本と違うと感じることは</li>
+  <li><b>キャリア</b>2〜3年働いて、次にやりたいことは</li>
+  <li><b>後輩へ</b>大学生のうちにやっておけばよかったこと</li>
+</ul>
+
+<!-- ============ 5 ============ -->
+<div class="sec"><span class="icon">🤖</span><h2>AIで調べるプロンプト</h2></div>
+<p class="lead2">Museなど自分の使っているAIに入力する。プロンプト3はDay11のAI講座の「自分の経験から考える」をベトナムに当てはめたもの。</p>
+<div class="pbox">
+  <div class="ph"><span>プロンプト1：ベトナムで働く3つの形を比べる</span><button type="button" data-copy="pa">コピー</button></div>
+  <pre id="pa">ベトナムに拠点がある日本企業で働く方法を調べています。
+「日本採用で駐在する」「日本採用で日本とベトナムを行き来する」「現地採用」の3つについて、
+仕事の内容、給与と手当、必要な語学力、キャリアへの影響を表で比べて。
+出典のURLも付けて。</pre>
+</div>
+<div style="margin-top:12px"><div class="pbox">
+  <div class="ph"><span>プロンプト2：ベトナムのニュースを毎週届ける</span><button type="button" data-copy="pb">コピー</button></div>
+  <pre id="pb">ベトナムの最新ニュースを日本語で毎週3つ知らせて。
+経済・日本企業・人の動き（留学や就労）に関するものを優先して。</pre>
+</div></div>
+<div style="margin-top:12px"><div class="pbox">
+  <div class="ph"><span>プロンプト3：自分がベトナムで働くとしたら</span><button type="button" data-copy="pc">コピー</button></div>
+  <pre id="pc">これまでの私とのチャットから、私の特性と経験を推測して、根拠にしたやり取りと一緒に挙げて。
+そのうえで、私がベトナムで働くとしたら何ができるかを3パターンで提案して。
+A：今までの経験の延長　B：ベトナムでなければ届かないこと　C：まだ気づいていない可能性</pre>
+</div></div>
+<div class="grid2" style="margin-top:14px">
+  <div class="box a"><h3>確認すること</h3><ul>
+    <li>給与・手当の数字は、どの会社・どの年のものか</li>
+    <li>ニュースの出典（現地メディアか、日本のメディアか）と日付</li>
+  </ul></div>
+  <div class="box p"><h3>ゲストの話と比べる</h3><ul>
+    <li>AIの答えと、ゲストの実際の話で違う点を1つ探す</li>
+    <li>違いが出た理由（会社・職種・時期）を考える</li>
+  </ul></div>
+</div>
+
+<div class="sec"><span class="icon">📚</span><h2>出典</h2></div>
+<div class="src"><ul>
+  <li>人口・GDP：<a href="https://en.wikipedia.org/wiki/Economy_of_Vietnam">Economy of Vietnam（ベトナム統計総局・IMFの数値を集約）</a>／<a href="https://vietnamnews.vn/economy/1726483/ministry-plans-2026-gdp-growth-target-at-10-per-cent.html">Viet Nam News（2026年の成長率目標）</a></li>
+  <li>最低賃金：<a href="https://en.baochinhphu.vn/regional-minimum-wage-to-increase-by-72-from-january-1-2026-111251111092833451.htm">ベトナム政府ポータル（2026年）</a>／<a href="https://english.vtv.vn/news/national-wage-council-agrees-on-78-regional-minimum-wage-increase-from-january-1-2027-20260717082058433.htm">VTV（2027年の引き上げ）</a></li>
+  <li>日系企業・在留邦人：<a href="https://www.jetro.go.jp/biz/areareports/2026/21fcf2689cf256b0.html">ジェトロ（ベトナム）</a>／<a href="https://www.jetro.go.jp/ext_images/_Reports/01/231fa237934b5b0c/20250026.pdf">ジェトロ 海外進出日系企業実態調査（アジア・オセアニア編、2025年度）</a>／<a href="https://vietkei.com/stock/vietnam-japanese-companies-list/">日系企業数の整理（外務省・商工会議所の数値）</a></li>
+  <li>在留外国人：<a href="https://www.pref.ibaraki.jp/bugai/kokusai/tabunka/jpn/data/documents/02_202512zenkokugaikokujin.pdf">出入国在留管理庁「在留外国人統計」（2025年12月末）の整理（茨城県）</a></li>
+</ul></div>
+
+</div>
+<script>
+document.querySelectorAll('table.tbl.cards').forEach(function(t){
+  var h=[].map.call(t.querySelectorAll('thead th'),function(th){return th.textContent;});
+  t.querySelectorAll('tbody tr').forEach(function(tr){[].forEach.call(tr.children,function(td,i){if(h[i])td.setAttribute('data-label',h[i]);});});
+});
+document.querySelectorAll('button[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.copy).textContent;
+    var done=function(){b.textContent='コピーしました';setTimeout(function(){b.textContent='コピー';},1600);};
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){});}
+  });
+});
+</script>
+</body>
+</html>
