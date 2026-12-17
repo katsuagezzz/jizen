@@ -223,6 +223,62 @@
   .yr div { border:3px solid var(--edge); border-radius:14px; padding:8px 10px; background:var(--card); box-shadow:3px 3px 0 var(--edge); font-size:.86rem; }
   .yr div b { display:block; font-size:1rem; }
   .yr .y1 { background:var(--blue-bg); } .yr .y2 { background:var(--green-bg); } .yr .y3 { background:var(--orange-bg); }
+  /* ゲスト資料（卒業生作成のページをそのまま掲載。スタイルは .g12 の中だけに効く） */
+  .g12 { --gi:#1e2141; --gblue:#374bda; color:var(--gi); background:#fffaf0; border-radius:22px; padding:4px 0 2px; line-height:1.75; font-size:16px; overflow-wrap:anywhere; }
+  .g12 a { color:#15579b; text-underline-offset:.22em; }
+  .g12 header { position:relative; overflow:hidden; background:#ffe059; color:var(--gi); border:2px solid var(--gi); box-shadow:5px 5px var(--gi); border-radius:24px; padding:30px 5% 34px; }
+  .g12 header p { margin:0; color:inherit; font-size:.92em; }
+  .g12 header p:first-child { font-weight:800; letter-spacing:.05em; }
+  .g12 h1 { font-size:clamp(44px,7vw,76px); font-weight:900; line-height:1.2; letter-spacing:-.065em; margin:14px 0; color:var(--gi); }
+  .g12 header:after { content:"✈"; font-family:"DejaVu Sans",sans-serif; position:absolute; right:7%; top:14%; font-size:120px; color:var(--gblue); line-height:1.2; transform:rotate(-22deg); }
+  .g12 nav { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:26px 0 34px; }
+  .g12 nav a { display:block; font-weight:700; font-size:clamp(15px,1.85vw,18px); padding:15px 4px; border:2px solid; border-radius:15px; box-shadow:2px 3px var(--gi); text-decoration:none; text-align:center; color:var(--gi); background:#acbeff; }
+  .g12 nav a:nth-child(2) { background:#78e4cb; } .g12 nav a:nth-child(3) { background:#ffb4ce; }
+  .g12 nav a:hover { transform:translateY(-2px); }
+  .g12 a:focus-visible, .g12 summary:focus-visible { outline:4px solid #ec5700; outline-offset:4px; }
+  .g12 section { --accent:#acbeff; --wash:#eef1ff; --deep:#3344b2; background:#fff; border:2px solid var(--gi); border-radius:22px; box-shadow:4px 4px var(--gi); padding:30px 4.5%; margin-bottom:34px; scroll-margin-top:1rem; }
+  .g12 #vietnam { --accent:#78e4cb; --wash:#e4fbf5; --deep:#006654; }
+  .g12 #intern { --accent:#ffb4ce; --wash:#fff0f5; --deep:#a02357; }
+  .g12 h2 { color:var(--gi); font-size:clamp(23px,3.6vw,35px); font-weight:900; line-height:1.45; letter-spacing:-.03em; margin:0; display:inline; background:linear-gradient(transparent 66%, var(--accent) 66%); box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+  .g12 h3 { font-size:1.2em; margin:25px 0 10px; color:var(--gi); }
+  .g12 p { margin:8px 0; }
+  .g12 .lead { color:var(--deep); font-weight:700; font-size:1.16em; line-height:1.65; margin:18px 0; }
+  .g12 table { border-collapse:collapse; width:100%; font-size:.97em; }
+  .g12 td, .g12 th { text-align:left; padding:13px 16px; vertical-align:top; border-bottom:1px solid #dae4ed; }
+  .g12 th { width:23%; background:var(--wash); color:var(--deep); }
+  .g12 tr:first-child > * { border-top:1px solid #dae4ed; }
+  .g12 aside { background:#fff6c8; border:0; border-radius:16px; color:var(--gi); margin:22px 0 0; padding:17px 22px; }
+  .g12 aside b { display:block; color:inherit; font-size:1.08em; margin-bottom:2px; }
+  .g12 .numbers { display:grid; grid-template-columns:1fr 1fr; gap:15px; margin:16px 0; }
+  .g12 .numbers div { background:var(--wash); color:var(--deep); border-radius:10px; padding:16px 22px; }
+  .g12 .numbers strong { font-size:clamp(25px,4.4vw,40px); display:block; color:var(--deep); line-height:1.55; }
+  .g12 small { font-size:.88em; }
+  .g12 .back { text-align:right; margin-top:18px; font-size:.82em; }
+  .g12 figure { margin:18px 0 12px; }
+  .g12 .track { display:grid; grid-template-columns:2fr 2fr 6fr 2fr 11fr 2fr 2fr 1fr 6fr; height:56px; gap:0; border-radius:12px; overflow:hidden; }
+  .g12 .track span { background:var(--c); display:grid; place-items:center; color:#fff; font-weight:bold; white-space:nowrap; }
+  .g12 .move { --c:#858db0; } .g12 .home { --c:#ed7fa4; } .g12 .office { --c:#4758d7; } .g12 .lunch { --c:#ffb123; } .g12 .gym { --c:#18b890; }
+  .g12 .axis { position:relative; height:33px; font-size:15px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .g12 .axis span { position:absolute; transform:translateX(-50%); }
+  .g12 .axis span:first-child { transform:none; } .g12 .axis span:last-child { right:0; transform:none; }
+  .g12 .keys { display:flex; gap:4px 22px; flex-wrap:wrap; font-size:16px; margin:10px 0; }
+  .g12 .keys span:before { content:""; display:inline-block; width:.82em; height:.82em; background:var(--c); margin-right:6px; }
+  .g12 figcaption { font-size:.88em; color:#496078; }
+  .g12 .plan { list-style:none; padding:0; margin:0; }
+  .g12 .plan li { display:grid; grid-template-columns:10em 1fr; align-items:baseline; padding:15px 0; gap:12px; border-bottom:1px solid #dbe4ed; }
+  .g12 .plan time { color:var(--deep); font-weight:bold; font-variant-numeric:tabular-nums; }
+  .g12 .back a, .g12 summary { color:var(--deep); }
+  .g12 details { margin:10px 0 0; border-radius:14px; background:var(--wash); padding:0 17px; }
+  .g12 summary { cursor:pointer; font-weight:bold; padding:10px 0; display:flex; align-items:center; justify-content:space-between; list-style:none; gap:8px; font-size:.97em; }
+  .g12 summary::-webkit-details-marker { display:none; }
+  .g12 summary:after { content:"＋"; font-weight:900; } .g12 details[open] summary:after { content:"−"; }
+  .g12 details[open] { padding-bottom:14px; }
+  .g12 details p { margin:4px 0 10px; }
+  .g12 dl { margin:0; } .g12 dt { font-weight:700; } .g12 dd { margin:0 0 9px; }
+  @media (max-width:850px) { .g12 header:after { font-size:84px; top:16%; } .g12 nav { grid-template-columns:1fr; } .g12 nav a { text-align:left; padding:10px 18px; font-size:17px; } }
+  @media (max-width:650px) { .g12 { font-size:15px; } .g12 .plan li { grid-template-columns:1fr; gap:4px; } .g12 section, .g12 header { padding:22px 5%; } .g12 header:after { font-size:48px; top:60px; right:6%; } .g12 h2 { font-size:clamp(18px,5.3vw,23px); } .g12 header p { font-size:14px; } .g12 nav { margin:22px 0; } .g12 details { padding:0 12px; } .g12 .track { height:40px; font-size:14px; } .g12 th, .g12 td { padding:10px 8px; } .g12 th { width:28%; } .g12 .numbers { grid-template-columns:1fr; gap:8px; } .g12 .numbers div { padding:12px 16px; } .g12 aside { padding:12px; } .g12 .axis { font-size:12px; height:26px; } .g12 .axis .optional { display:none; } .g12 .keys { font-size:14px; gap:2px 14px; } }
+  @media (max-width:440px) { .g12 .axis span:nth-child(2) { display:none; } .g12 .track { font-size:12px; } .g12 header:after { top:68px; right:4%; font-size:38px; } }
+  @media (max-width:360px) { .g12 header:after { display:none; } }
 
   .hero { background:linear-gradient(135deg,#e0a800 0%,#2bb673 50%,#3d8bff 100%); }
   .pbox { position:relative; background:var(--card); border:3px solid var(--edge); border-radius:18px; box-shadow:var(--shadow); overflow:hidden; }
@@ -343,22 +399,111 @@
 <p class="note2">円の金額は1円＝約161ドン（2026年12月中旬）で換算した概算。為替で変わる。日本のグループ会社の数字は採用サイト・公式サイトの掲載によるもので、時点により差がある。</p>
 
 <div class="sec"><span class="icon">🎙️</span><h2>ゲスト：FPTコンサルティングジャパンで働く卒業生</h2></div>
-<div class="box b">
-  <h3>ゼミ1期生（社会人2〜3年目）　教室で対面参加</h3>
-  <p style="margin:0">FPTコンサルティングジャパンで働き、日本とベトナムを行き来している。インターン、コンサルティングの仕事、ベトナムの会社グループで働くことについて話を聞く。</p>
-</div>
-<h3 style="margin:22px 0 8px;font-size:1.05rem">聞いてみたいこと（質問の例）</h3>
-<ul class="qlist">
-  <li><b>就職</b>なぜベトナムの会社（の日本法人）を選んだか。在学中のインターンは役に立ったか</li>
-  <li><b>仕事</b>ベトナムの拠点で、どんな仕事をしているか</li>
-  <li><b>働き方</b>日本とベトナムをどのくらいの頻度で行き来しているか</li>
-  <li><b>言葉</b>仕事で使う言葉は何語か。ベトナム語は必要か</li>
-  <li><b>生活</b>ベトナムの物価・食事・住まいはどうか</li>
-  <li><b>人</b>ベトナムの同僚と働いて、日本と違うと感じることは</li>
-  <li><b>会社</b>コンサルタントとして、日本の顧客とベトナムのエンジニアの間でどんな調整をしているか</li>
-  <li><b>キャリア</b>2〜3年働いて、次にやりたいことは</li>
-  <li><b>後輩へ</b>大学生のうちにやっておけばよかったこと</li>
+<p class="note2">以下はゲストの卒業生が作成した資料です。</p>
+<div class="g12" id="top">
+<header>
+<p>実習事前指導　Day 12　ベトナム企業で働く</p>
+<h1>旅に出ろ！</h1>
+<p><b>関根慶人　志村ゼミ1期生</b><br>FPTコンサルティングジャパン株式会社<wbr>　2024年4月入社　現在3年目</p>
+</header>
+<nav aria-label="質問を選ぶ"><a href="#work">① 社会人ってどんなもんか？</a><a href="#vietnam">② ベトナム企業ってどうなん？</a><a href="#intern">③ インターンって役に立った？</a></nav>
+<section id="work">
+<h2>① 社会人ってどんなもんか？</h2>
+
+<h3>今、どんな仕事をしているの？</h3>
+<p class="lead">僕はコンサルタントです。今は製造業のお客様と一緒に、生成AIで毎日の仕事をどう楽にできるか考えています。</p>
+<details open>
+<summary>お客様との打ち合わせから、現場で使うまで</summary>
+<dl>
+<dt>まず、困っていることを聞く</dt>
+<dd>「どの作業に一番時間がかかりますか？」と聞き、今の仕事の手順を一緒に整理します。</dd>
+<dt>AIに任せる作業を提案する</dt>
+<dd>例えば、長い資料から必要な情報を探すのに時間がかかるなら、AIに候補を出してもらい、人が元の資料を確認する方法を考えます。</dd>
+<dt>チームと一緒に試す</dt>
+<dd>開発メンバーと相談して、実際の仕事で使える形にします。「探す時間が何分短くなったか」も、効果を確かめる目安の一つです。</dd>
+</dl>
+</details>
+<!-- 収録後、ここに動画を挿入 -->
+<h3>ジムに寄って帰る、ある出社日の流れ</h3>
+<figure>
+<div class="axis" aria-hidden="true"><span>7時</span><span style="left:11.765%">9時</span><span style="left:29.412%">12時</span><span class="optional" style="left:35.294%">13時</span><span style="left:67.647%">18時半</span><span class="optional" style="left:82.353%">21時</span><span>24時</span></div>
+<div class="track" aria-hidden="true"><span class="home"></span><span class="move"></span><span class="office">午前</span><span class="lunch"></span><span class="office">午後</span><span class="move"></span><span class="gym"></span><span class="move"></span><span class="home"></span></div>
+<div class="keys"><span class="home">自宅で過ごす時間</span><span class="move">移動</span><span class="office">仕事（小休憩含む）</span><span class="lunch">昼休み</span><span class="gym">筋トレ</span></div>
+<figcaption>朝7時に起きて、24時に寝る日の例です。18時半に退社して、19時半からジムで筋トレ。21時ごろに帰宅します。</figcaption>
+</figure>
+<ul class="plan">
+<li><time>7:00　起床</time><div>朝ごはんを食べて身支度。8時に家を出ます。</div></li>
+<li><time>8:00　電車で読書</time><div>課題の整理の仕方を学ぶために、本を読んでいます。僕は夜よりも通勤中の方が頭に入ります。
+<details><summary>どんな本を読んでる？</summary>
+<p>コンサルタントの働き方や、お客様の話を聞いて「そもそも何を考えるべきか」を整理するための本をよく読みます。</p>
+<dl><dt>『論点思考』『仮説思考』</dt><dd>何を解決すべきかを絞り、まず自分なりの答えを考えてみる。</dd>
+<dt>『具体と抽象』</dt><dd>一つの出来事から共通点を探して、別の場面にも当てはめてみる。</dd>
+<dt>『地頭力を鍛える』</dt><dd>フェルミ推定で、手元にある情報から大まかな数字を出してみる。</dd></dl>
+<p>例えば、みんなの大学の学食で、1日に何食くらい売れると思いますか？</p>
+</details></div></li>
+<li><time>9:00　出社</time><span>まずはオフィスの無料コーヒーを一杯。チャットとメール、今日の予定を確認して、定例会の資料と共有事項をまとめます。</span></li>
+<li><time>11:00　定例会</time><span>チームで1時間の打ち合わせ。12時になったら同僚と外へランチに行きます。</span></li>
+<li><time>13:00　仕事再開</time><span>午後の作業を進めて、16時ごろに10〜15分休憩。カフェテリアで外を眺めたり、同僚と雑談したりします。</span></li>
+<li><time>17:00　後輩と面談</time><div>3年目の今は、新入社員のメンターも担当。二人で進み具合を確認し、研修だけではわかりにくい仕事のコツを話します。
+<details><summary>先輩って、何を教えてくれるの？</summary>
+<p>例えば「明日の会議、準備をお願い」と言われたら、何から始めますか？</p>
+<dl><dt>会議の前</dt><dd>会議室の予約方法を一緒に確認します。当日は少し早めに行って、すぐに始められるように準備します。</dd>
+<dt>会議中とその後</dt><dd>会議の進め方や議事録の書き方を伝えます。例えば、何が決まって、誰がいつまでに何をするのかを残すこと。</dd>
+<dt>仕事で迷ったとき</dt><dd>どこで手が止まったかを聞いて、課題の整理の仕方や次に進める順番を一緒に考えます。</dd></dl>
+<p>僕も新卒で入ったので、研修で習ったことと実際の仕事の間で、どこに戸惑うかをまだ覚えています。</p>
+</details></div></li>
+<li><time>18:00〜18:30 退社</time><span>明日やることと今週の残りの仕事を整理して退社。19時半〜20時ごろにジムに寄り、約1時間筋トレします。</span></li>
+<li><time>21:00ごろ 帰宅</time><span>YouTubeを見ながら夕食。好きなことをして過ごし、お風呂に入ります。</span></li>
+<li><time>23:00〜24:00 就寝</time><span>普段はこの時間に寝ます。残業などで遅くなると、寝るのが翌日の午前2〜3時になることもあります。</span></li>
 </ul>
+<aside><b>毎日ジムに行ける？</b>今のプロジェクトは比較的落ち着いています。忙しい時期には、ジムに寄る余裕もなく、家に帰ってからも仕事をする日がありました。</aside>
+<h3 class="career">新人の頃は何を任された？</h3>
+<p class="lead">思ったより早く、大きな仕事を任されました。僕はそこが楽しいです。</p>
+<table>
+<tr><th>新人の頃</th><td>研修を終えてすぐ、プロジェクトの進行管理をサポートする役割を任されました。チームで力を合わせて、最後までやり切りました。</td></tr>
+<tr><th>その後</th><td>最初の仕事が評価され、次の案件からはチームをまとめる側に。普段は6〜7人、多いときは15人ほどで仕事をします。</td></tr>
+<tr><th>3年目の今</th><td>新しいチームの立ち上げに参加中です。これまで物流や交通、エネルギー分野でデータ分析やプロジェクトの進行を担当し、今は製造業での生成AI活用に取り組んでいます。</td></tr>
+</table>
+<h3>お客様との商談で、へこむこともあります。</h3>
+<p>自分の説明がうまく伝わらず、厳しく指摘されると、普通にへこみます。だからこそ、後から提案を理解してもらえるとうれしいです。一発で伝わって、その場で納得してもらい、提案が通ったときは特にうれしいです。</p>
+<aside><b>最近の僕の仕事の楽しみ方</b>自分で数字の目標を決めています。例えば「この作業にかかる時間を、何分減らせるか」。成果が見えると、次に何を試すかも考えやすくなります。ちなみに、プライベートではここまで考えません（笑）。</aside>
+<div class="back"><a href="#top">質問一覧に戻る ↑</a></div>
+</section>
+<section id="vietnam">
+<h2>② ベトナム企業ってどうなん？</h2>
+<p class="lead">日本で働きながら、ベトナムの仲間とほぼ毎日話していた時期があります。</p>
+<div class="numbers"><div>入社後、ベトナムに行ったのは<strong>1回</strong><small>ダナンで約1カ月半の新入社員研修</small></div><div>前の案件で現地チームと話したのは<strong>ほぼ毎日</strong><small>今の案件では現地チームとの会議はありません。</small></div></div>
+<table>
+<tr><th>お客様とは？</th><td>今は週1回ほど話します。前の案件では毎週、お客様の会社で定例会がありました。多い時期には週3〜4回、お客様を訪問したこともあります。</td></tr>
+<tr><th>何語で話す？</th><td>ベトナムの開発チームとは、会議もチャットも基本は英語です。会議では日本語の通訳が入ることもあります。仕事でベトナム語を使う機会はほとんどありません。</td></tr>
+<tr><th>出張先は？</th><td>僕は国内出張が中心で、半年間、群馬と埼玉を行き来した時期もあります。営業の同僚は、お客様の現地視察に同行する機会が僕より多いです。</td></tr>
+</table>
+<h3>ダナンに行ったら、会社が好きになった。</h3>
+<p>研修はすべて英語。プログラミングやプロジェクトの進め方を学びました。街に出ると、薬局にも家電のお店にもFPTの名前があって、会社のポロシャツを着た人もよく見かけました。</p>
+<p>研修の目的の一つは、僕たちにベトナムを好きになってもらうことだったそうです。狙いどおり、僕もすっかり好きになって、自分もこの会社の一員なんだと実感しました。</p>
+<div class="back"><a href="#top">質問一覧に戻る ↑</a></div>
+</section>
+<section id="intern">
+<h2>③ インターンって役に立った？</h2>
+<p class="lead">はい。就活で「データ分析ができる会社で働きたい」と思うきっかけになりました。</p>
+<p>大学2年生の頃は、カフェ経営も海外就職も気になっていて、将来は決めていませんでした。志村先生の授業で企業の人と話す機会が増えて、面白そうなことはひとまず試すことにしました。</p>
+<h3>皆さんと同じ必修インターンで、僕はエイブルへ。</h3>
+<table>
+<tr><th>前半</th><td>来店したお客様のうち何人が契約しそうかを予測。実際の契約数と比べ、どんな要因が契約に関係しているかを分析しました。</td></tr>
+<tr><th>後半</th><td>会社がInstagramやTikTokを試すタイミングで、何を発信するかという企画から実際の運用まで担当しました。</td></tr>
+</table>
+<h3>職場をいくつか経験して、自分の好みも見えてきた。</h3>
+<p>吉本興業では情報入力、韓国の化粧品会社アモーレパシフィックでは雑誌社とのやり取りや店舗イベントの手伝いも経験しました。どちらもアルバイトです。</p>
+<p>いろいろな職場を経験して、僕には気軽に話せて、決めたことをすぐに試せる環境が合うとわかりました。就活では、海外の人と働けて、分析やコンサルティングに挑戦できるFPTを選びました。</p>
+<h3>これからインターンに行くみんなへ</h3>
+<aside><b>① とにかく、Yesマンになってみる。</b>
+「これ、やってみる？」と声をかけてもらったら、まずは「やってみたいです！」。自分が何にハマるかは、やってみないとわからない。僕も不動産会社でデータ分析からSNSの企画まで経験しました。</aside>
+<aside><b>② かわいがられるようにする（笑）</b>
+<p>ランチはできるだけいろんな人と。自分から「今日、僕も一緒に行っていいですか？」って声をかけてみてください。</p>
+<p>わからないことも、ちょっと気になったことも、どんどん聞いてみよう。「さっきの会議で、どうしてあの案に決めたんですか？」なんて聞くと、相手の考え方もわかるし、ぐっと距離が縮まります。</p></aside>
+<div class="back"><a href="#top">質問一覧に戻る ↑</a></div>
+</section>
+</div>
 
 <!-- ============ 5 ============ -->
 <div class="sec"><span class="icon">🤖</span><h2>AIで調べるプロンプト</h2></div>
