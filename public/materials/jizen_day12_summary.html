@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Day12 講義のまとめ - ITコンサルの仕事・社会人の働き方・インターンの活かし方・ベンチャーと転職</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#fff8ee; --dots:#ffd9b8; --card:#ffffff; --ink:#22202b; --muted:#6c6878; --edge:#22202b;
+    --pink:#ff5c8a; --pink-bg:#ffe3ec; --orange:#ff8a3d; --orange-bg:#ffe9d9;
+    --yellow:#e0a800; --yellow-bg:#fff4cc; --green:#2bb673; --green-bg:#dcf7e8;
+    --blue:#3d8bff; --blue-bg:#e0edff; --purple:#9b5cff; --purple-bg:#efe4ff;
+    --mark:#ffe55c; --mark-pink:#ffc2d4; --shadow:4px 4px 0 var(--edge);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#1b1824; --dots:#2c2738; --card:#262233; --ink:#f4f1fa; --muted:#b2acc2; --edge:#0c0a12;
+      --pink-bg:#40202d; --orange-bg:#40291b; --yellow-bg:#3d3418; --green-bg:#173528;
+      --blue-bg:#1a2a45; --purple-bg:#2e2147; --mark:#7a6a12; --mark-pink:#7a2a44;
+    }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); line-height:1.85; font-size:16px;
+    font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    background-color:var(--bg);
+    background-image:radial-gradient(var(--dots) 1.5px, transparent 1.5px); background-size:22px 22px; }
+  .wrap { max-width:860px; margin:0 auto; padding:20px 16px 80px; }
+  .backlink { display:inline-block; font-weight:800; font-size:.9rem; color:var(--ink); text-decoration:none;
+    background:var(--card); border:2px solid var(--edge); border-radius:999px; padding:4px 14px; box-shadow:2px 2px 0 var(--edge); }
+
+  .hero { position:relative; margin:20px 0 28px; padding:32px 24px 28px; border:3px solid var(--edge); border-radius:28px;
+    background:linear-gradient(135deg,#9b5cff 0%,#3d8bff 50%,#2bb673 100%); color:#fff; box-shadow:6px 6px 0 var(--edge); overflow:hidden; }
+  .hero::after { content:""; position:absolute; right:-40px; top:-40px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.18); }
+  .hero .chip { display:inline-block; background:#fff; color:#22202b; font-weight:800; font-size:.8rem;
+    border:2px solid #22202b; border-radius:999px; padding:2px 12px; transform:rotate(-2deg); }
+  .hero h1 { font-size:clamp(1.7rem,6vw,2.5rem); line-height:1.3; margin:14px 0 6px; font-weight:800; text-shadow:3px 3px 0 rgba(34,32,43,.35); }
+  .hero p { margin:0; font-weight:700; }
+  .hero .emoji { position:absolute; right:22px; bottom:12px; font-size:3.2rem; transform:rotate(10deg); }
+  @media (max-width:600px) { .hero .emoji { top:12px; bottom:auto; right:12px; font-size:2.4rem; } .hero h1 { margin-top:22px; } }
+
+  .take { background:var(--card); border:3px solid var(--edge); border-radius:22px; padding:18px 20px; box-shadow:var(--shadow); margin-bottom:8px; }
+  .take h2 { margin:0 0 8px; font-size:1.15rem; font-weight:800; }
+  .take ol { margin:0; padding-left:1.4em; }
+  .take li { margin:6px 0; font-weight:700; }
+
+  .sec { display:flex; align-items:center; gap:10px; margin:44px 0 16px; }
+  .sec .icon { flex:none; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; font-size:1.5rem;
+    background:var(--card); border:3px solid var(--edge); box-shadow:3px 3px 0 var(--edge); }
+  .sec h2 { margin:0; font-size:clamp(1.2rem,4.5vw,1.55rem); font-weight:800; line-height:1.35;
+    background:linear-gradient(transparent 62%, var(--mark) 62%); padding:0 4px; }
+  .lead { margin:0 0 14px; }
+  .linkbtn { display:inline-flex; align-items:center; gap:6px; margin:0 0 18px; font-weight:800; color:var(--ink); text-decoration:none;
+    background:var(--card); border:3px solid var(--edge); border-radius:999px; padding:4px 16px; box-shadow:3px 3px 0 var(--edge); }
+  .linkbtn:hover { transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--edge); }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .box { background:var(--card); border:3px solid var(--edge); border-radius:22px; padding:16px 18px; box-shadow:var(--shadow); }
+  .box.wide { grid-column:1/-1; }
+  .box h3 { margin:0 0 6px; font-size:1.08rem; font-weight:800; display:flex; align-items:center; gap:8px; }
+  .box h3 .tag { font-size:.75rem; color:#fff; background:var(--c); border:2px solid var(--edge); border-radius:999px; padding:0 10px; white-space:nowrap; }
+  .box ul { margin:0; padding-left:1.2em; }
+  .box li { margin:4px 0; }
+  .box .note { margin:8px 0 0; font-size:.9rem; background:var(--cb); border-radius:12px; padding:6px 12px; }
+  .c-pink { --c:var(--pink); --cb:var(--pink-bg); } .c-orange { --c:var(--orange); --cb:var(--orange-bg); }
+  .c-yellow { --c:var(--yellow); --cb:var(--yellow-bg); } .c-green { --c:var(--green); --cb:var(--green-bg); }
+  .c-blue { --c:var(--blue); --cb:var(--blue-bg); } .c-purple { --c:var(--purple); --cb:var(--purple-bg); }
+
+  .em { font-weight:800; background:linear-gradient(transparent 55%, var(--mark-pink) 55%); padding:0 2px; }
+  .ul { font-weight:800; background:linear-gradient(transparent 55%, var(--mark) 55%); padding:0 2px; }
+
+  .flow { list-style:none; margin:0; padding:0; counter-reset:f; }
+  .flow > li { counter-increment:f; position:relative; background:var(--card); border:3px solid var(--edge); border-radius:18px;
+    padding:12px 16px 12px 58px; margin:0 0 16px; box-shadow:var(--shadow); }
+  .flow > li::before { content:counter(f); position:absolute; left:14px; top:12px; width:32px; height:32px; border-radius:10px;
+    background:var(--c,var(--blue)); color:#fff; font-weight:800; display:grid; place-items:center; border:2px solid var(--edge); transform:rotate(-6deg); }
+  .flow > li b.h { display:block; font-size:1.02rem; }
+  .flow > li ul { margin:4px 0 0; padding-left:1.2em; }
+
+  .chain { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:6px 0 14px; }
+  .chain span { background:var(--card); border:2px solid var(--edge); border-radius:999px; padding:2px 12px; font-weight:800; font-size:.92rem; }
+  .chain i { font-style:normal; font-weight:800; color:var(--muted); }
+
+  .md { background:#22202b; color:#f4f1fa; border:3px solid var(--edge); border-radius:16px; padding:14px 16px; margin:10px 0 0;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.88rem; line-height:1.7; white-space:pre-wrap; overflow-x:auto; }
+  .md .c { color:#ffc531; }
+
+  .qa { list-style:none; margin:0; padding:0; counter-reset:q; }
+  .qa > li { counter-increment:q; position:relative; background:var(--card); border:3px solid var(--edge); border-radius:18px;
+    padding:14px 16px 14px 62px; margin:0 0 16px; box-shadow:var(--shadow); }
+  .qa > li::before { content:"Q" counter(q); position:absolute; left:14px; top:14px; width:36px; height:36px; border-radius:10px;
+    background:var(--pink); color:#fff; font-weight:800; display:grid; place-items:center; border:2px solid var(--edge); transform:rotate(-6deg); font-size:.9rem; }
+  .qa .q { display:block; font-weight:800; font-size:1.02rem; }
+  .qa .ctx { display:block; font-size:.85rem; color:var(--muted); margin:2px 0 8px; }
+  .qa .a { display:block; background:var(--green-bg); border-radius:12px; padding:8px 12px; font-size:.93rem; }
+  .qa .a b.lb { color:var(--green); margin-right:4px; }
+  .mx { display:grid; grid-template-columns:auto 1fr 1fr; gap:6px; font-size:.88rem; margin-top:8px; }
+  .mx div { background:var(--card); border:2px solid var(--edge); border-radius:10px; padding:6px 10px; }
+  .mx .hd { background:transparent; border:none; font-weight:800; text-align:center; padding:2px; }
+  .mx .rh { background:transparent; border:none; font-weight:800; writing-mode:horizontal-tb; display:flex; align-items:center; }
+  .mx b { display:block; }
+  @media (max-width:600px) { .mx { grid-template-columns:4.5em 1fr 1fr; font-size:.8rem; } }
+  .logic { display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:stretch; margin-top:6px; }
+  .logic .vs { display:grid; place-items:center; font-weight:800; color:var(--muted); }
+  @media (max-width:600px) { .logic { grid-template-columns:1fr; } .logic .vs { padding:0; } }
+
+  .pills { display:flex; flex-wrap:wrap; align-items:center; gap:6px 4px; margin:6px 0; }
+  .pills .pl { background:var(--card); border:2px solid var(--edge); border-radius:12px; padding:3px 10px; font-size:.86rem; line-height:1.45; }
+  .pills .pl b { display:block; font-size:.9rem; } .pills .pl small { color:var(--muted); font-size:.76rem; }
+  .pills .pl.in { background:var(--green-bg); } .pills .pl.out { background:var(--orange-bg); } .pills .pl.me { background:var(--purple-bg); }
+  .pills .ar { font-weight:800; color:var(--muted); }
+  .sb { display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:stretch; }
+  .sb .vs { display:grid; place-items:center; font-weight:800; font-size:1.3rem; }
+  @media (max-width:600px) { .sb { grid-template-columns:1fr; } .sb .vs { padding:0; } }
+  .warn { background:var(--pink-bg); border:3px solid var(--edge); border-radius:22px; padding:16px 18px; box-shadow:var(--shadow); }
+  .warn h3 { margin:0 0 6px; font-weight:800; }
+  .warn ul { margin:0; padding-left:1.2em; }
+  .stat { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .stat .t { background:var(--card); border:3px solid var(--edge); border-radius:18px; padding:12px 16px; box-shadow:3px 3px 0 var(--edge); }
+  .stat .t small { display:block; font-size:.8rem; color:var(--muted); font-weight:700; }
+  .stat .t b { display:block; font-size:1.25rem; line-height:1.35; }
+  .stat .t span { font-size:.8rem; color:var(--muted); }
+  .steps { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; }
+  .steps span { background:var(--card); border:2px solid var(--edge); border-radius:999px; padding:2px 12px; font-weight:800; font-size:.88rem; }
+  .steps i { font-style:normal; color:var(--muted); font-weight:800; }
+
+  .hb { display:grid; grid-template-columns:9em 1fr; gap:4px 10px; align-items:center; margin:6px 0; font-size:.88rem; }
+  .hb .bar { display:flex; align-items:center; gap:8px; }
+  .hb .bar i { display:block; height:22px; border-radius:0 4px 4px 0; flex:none; min-width:3px; }
+  .hb .bar b { font-size:.84rem; white-space:nowrap; }
+  .tbl { width:100%; border-collapse:collapse; font-size:.88rem; background:var(--card); }
+  .tbl th, .tbl td { padding:8px 10px; border-bottom:1px dashed var(--muted); text-align:left; vertical-align:top; }
+  .tbl thead th { background:var(--edge); color:#fff; }
+  .tbl td:first-child { font-weight:800; white-space:nowrap; }
+  .tw { border:3px solid var(--edge); border-radius:18px; overflow:hidden; box-shadow:var(--shadow); }
+  .learn { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:600px) { .learn { grid-template-columns:1fr; } }
+  .learn .col { background:var(--card); border:3px solid var(--edge); border-radius:18px; padding:12px 14px; box-shadow:3px 3px 0 var(--edge); text-align:center; }
+  .learn .col h3 { margin:0 0 8px; font-size:1rem; }
+  .learn .nd { display:inline-block; border:2px solid var(--edge); border-radius:12px; padding:3px 12px; font-weight:800; font-size:.88rem; background:var(--yellow-bg); }
+  .learn .nd.b { background:var(--blue-bg); } .learn .nd.g { background:var(--green-bg); }
+  .learn .dn { color:var(--muted); font-weight:800; margin:2px 0; font-size:.85rem; }
+
+  .viz2 { background:var(--card); border:3px solid var(--edge); border-radius:22px; padding:14px 16px; box-shadow:var(--shadow); }
+  .viz2 h3 { margin:0 0 8px; font-size:1rem; font-weight:800; }
+  .viz2 svg { display:block; width:100%; max-width:520px; margin:0 auto; height:auto; }
+  .viz2 svg text { font-family:inherit; fill:var(--ink); }
+  .mail { background:#22202b; color:#f4f1fa; border:3px solid var(--edge); border-radius:16px; padding:12px 14px; font-size:.86rem; line-height:1.75; white-space:pre-wrap; }
+  .mail b { color:#ffc531; }
+  .hero { background:linear-gradient(135deg,#2bb673 0%,#3d8bff 55%,#9b5cff 100%); }
+  .tl4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .tl4 div { background:var(--card); border:3px solid var(--edge); border-radius:14px; padding:8px 10px; box-shadow:3px 3px 0 var(--edge); font-size:.86rem; }
+  .tl4 div b { display:block; font-size:.95rem; } .tl4 div small { display:block; color:var(--muted); font-weight:700; }
+  .tl4 div.now { background:var(--yellow-bg); }
+  @media (max-width:640px) { .tl4 { grid-template-columns:1fr 1fr; } }
+  .hero { background:linear-gradient(135deg,#e0a800 0%,#2bb673 50%,#3d8bff 100%); }
+  .tl4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .tl4 div { background:var(--card); border:3px solid var(--edge); border-radius:14px; padding:8px 10px; box-shadow:3px 3px 0 var(--edge); font-size:.86rem; }
+  .tl4 div b { display:block; font-size:.95rem; } .tl4 div small { display:block; color:var(--muted); font-weight:700; }
+  .tl4 div.now { background:var(--yellow-bg); }
+  @media (max-width:640px) { .tl4 { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="backlink" href="/">← 実習Ⅰ Ⅱ 2D の一覧へ</a>
+
+<header class="hero">
+  <span class="chip">実習Ⅰ Ⅱ 2D ／ Day12　講義のまとめ</span>
+  <h1>Day12 講義のまとめ</h1>
+  <p>ITコンサルの仕事・社会人の1日・仕事の基本・インターンの活かし方・ベンチャーと転職</p>
+  <span class="emoji">🇻🇳</span>
+</header>
+
+<a class="linkbtn" href="/materials/jizen_day12.html">📖 Day12の資料「ベトナムで働く」を開く</a>
+
+<div class="take">
+  <h2>🎯 要点</h2>
+  <ol>
+    <li>ITコンサルタントの仕事：お客様の困りごとを整理し、AIに任せる作業とそうでない作業を分け、予算に合った案を提案する</li>
+    <li>社会人は学生より時間の自由が大きい（フレックス、出社かリモートかを選べる）。一方、忙しい時期は深夜まで働く日が半年続くこともある</li>
+    <li>1年目から大きな仕事を任される。結果を出すと、次の案件でチームをまとめる側になる</li>
+    <li>仕事の基本：<b>聞かれたことに結論から答える</b>、<b>わからないことは早く言う</b>、<b>数字で測れる目標を決める</b></li>
+    <li>インターンで「とりあえずやってみた」ことが、就職先の職種を決める軸になった。インターンでは<b>Yesマン</b>になり、<b>かわいがられる</b>こと</li>
+    <li>もう一人の卒業生：ベンチャーで任された経験が転職につながった。今のうちに<b>自己分析</b>を。キャリアは偶然の積み重ねなので、種をまいておく</li>
+  </ol>
+</div>
+
+<!-- ============ 1 ============ -->
+<div class="sec"><span class="icon">🧭</span><h2>ゲスト1：FPTコンサルティングジャパン 3年目の卒業生</h2></div>
+<p class="lead">志村ゼミ1期生の関根さん。自分で作った資料「旅に出ろ！」（<a href="/materials/jizen_day12.html">Day12の資料</a>に掲載）に沿って話した。</p>
+<div class="chain"><span>東京で育つ（高校までサッカー）</span><i>→</i><span>シドニーに2年間留学</span><i>→</i><span>コロナで帰国、iUに入学</span><i>→</i><span>2年生で志村クラス</span><i>→</i><span>必修インターン</span><i>→</i><span>4年生の1月に就活開始、3月に内定</span><i>→</i><span>2024年4月入社</span></div>
+<p class="lead" style="font-size:.9rem">iUを選んだ理由：周りと差をつけられる、とがった大学だと思ったから。採用は部署ごとに面接する形（ジョブ型に近い）で、面接の一部は英語だった。留学経験が評価された。</p>
+
+<h3 style="margin:22px 0 8px;font-size:1.05rem">ITコンサルタントの仕事（製造業のAI活用の例）</h3>
+<ul class="flow">
+  <li style="--c:var(--blue)"><b class="h">困りごとを聞く</b>お客様はAIを「表面的には知っている」が、自社の仕事への組み込み方はわからない。どの作業に時間がかかっているかを一緒に整理する</li>
+  <li style="--c:var(--green)"><b class="h">AIに任せる作業を決めて提案する</b>「ここはAI、ここはAIでなくてよい」と分け、予算に合わせてA案・B案を出す</li>
+  <li style="--c:var(--orange)"><b class="h">開発チームと試す</b>実際の仕事で使える形にし、効果を数字で確かめる。お客様の目的は売上や効率化で、手段はコンサルに任される</li>
+</ul>
+<p class="lead" style="font-size:.9rem">お客様は自動車や重工業のメーカー。自社でAI化を進められる会社は意外と少なく、ITコンサルの需要は大きいと感じている。</p>
+
+<!-- ============ 2 ============ -->
+<div class="sec"><span class="icon">🕘</span><h2>社会人の働き方</h2></div>
+<div class="grid">
+  <div class="box c-blue"><h3>時間と場所</h3><ul>
+    <li>定時は9時〜18時だが、多くの人がフレックスを使う。やることをやっていればよい</li>
+    <li>出社かリモートかは、プロジェクトに合わせて自分で決められる</li>
+    <li>遅刻は連絡すれば厳しく言われない（会社による。インターン先は厳しいことが多い）</li>
+    <li>移動中の約1時間を勉強・読書にあてる。社会人は勉強する時間が意外とない</li>
+  </ul></div>
+  <div class="box c-green"><h3>会議と言葉</h3><ul>
+    <li>ほぼ毎日11時に定例会。内容は進捗の報告と困りごとの共有</li>
+    <li>ベトナムは日本より2時間遅いので、一緒の会議は11時以降に設定する</li>
+    <li>現地チームとの会議は英語と日本語が半々、チャットとメールは基本英語</li>
+    <li>日報は書かない。チームの作業のまとめはAIに作らせている。長い指摘のメールもAIに書かせる</li>
+  </ul></div>
+  <div class="box c-orange"><h3>お客様のところへ</h3><ul>
+    <li>出張は国内（関東の工場など）が中心。大事な会議のときに月1回ほど</li>
+    <li>紙の資料は使わず、パソコンをつないで説明する</li>
+    <li>服装は普段はカジュアル。プロジェクトの始まり（キックオフ）はスーツ</li>
+  </ul></div>
+</div>
+
+<div class="box c-pink" style="margin-top:14px"><h3>忙しい時期</h3>
+  <ul>
+    <li>前のプロジェクトでは、7時に起きてリモートで働き、寝るのは午前3時という日が半年以上続いた</li>
+    <li>時間がかかるのは、お客様の抽象的な悩みから「本当の課題」を整理し、上司と議論（壁打ち）して直し、さらにお客様の意見で直すやり取り</li>
+    <li>「なぜ自分が」と思うこともある。人手が足りない中で、できる人に仕事が集まる</li>
+  </ul>
+</div>
+
+<h3 style="margin:22px 0 8px;font-size:1.05rem">任される仕事の変化</h3>
+<div class="tl4">
+  <div><small>入社〜7月</small><b>新人研修</b>ベトナム（ダナン）で約1か月半の研修もあった</div>
+  <div><small>1年目の夏〜</small><b>PMO</b>大きなプロジェクトの進行管理を補佐。やり切って評価された</div>
+  <div><small>1年目の秋〜</small><b>3人チームのリード</b>半年ほどで任された。その後6〜7人、多いときは15人のチームへ</div>
+  <div class="now"><small>3年目</small><b>新チームの立ち上げ</b>新入社員のメンターも担当。給料も上がっている</div>
+</div>
+<div class="tw" style="margin-top:14px"><table class="tbl">
+  <thead><tr><th>15人チームの例</th><th>役割</th></tr></thead>
+  <tbody>
+    <tr><td>プロジェクトマネージャー（PM）</td><td>全体のリーダー</td></tr>
+    <tr><td>データ部門のリーダー（本人）／分析部門のリーダー</td><td>それぞれの部門をまとめる</td></tr>
+    <tr><td>日本の社員（1・2年目）</td><td>リーダーの下で作業</td></tr>
+    <tr><td>ベトナムのメンバー</td><td>開発・データ処理など。日本人5人、ベトナム人10人ほどの構成</td></tr>
+  </tbody>
+</table></div>
+
+<!-- ============ 3 ============ -->
+<div class="sec"><span class="icon">💡</span><h2>社会人になって学んだ仕事の基本</h2></div>
+<div class="grid">
+  <div class="box c-yellow"><h3>聞かれたことに結論から答える</h3>
+    <p style="margin:0">「朝ごはんを食べましたか？」に「サンドイッチです」は答えになっていない。「はい、食べました（サンドイッチを）」が正解。AとBのどちらかを聞かれたら、先に「A」と言う。言葉が母語でない相手とは特に、短く結論から伝える。</p></div>
+  <div class="box c-pink"><h3>わからないことは早く言う</h3>
+    <p style="margin:0">わからないまま放置し、会議で「わからないのでやっていません」と言うのが一番困る。先輩は質問に答えるために時間を取っている。本人も新人の頃に「もっと早く言って」と注意された。</p></div>
+  <div class="box c-blue"><h3>お客様あっての仕事</h3>
+    <p style="margin:0">お客様と言い争うことはない。納得してもらえなかったのは自分たちの責任。リーダーになり、メンバーを守るために頭を下げることを学んだ（「一旦持ち帰ります」）。学生のときは自分の視点しかなかった。</p></div>
+  <div class="box c-green"><h3>数字で測れる目標を決める</h3>
+    <p style="margin:0">1年目は「お客様が喜ぶ」が目標だったが、上司に「測れない」と言われた。今は「作業時間を何分減らすか」「3か月の試行（PoC）を6か月に延長してもらう」など、数字で決める。評価を求めるときの根拠にもなる。</p></div>
+</div>
+<p class="lead" style="font-size:.9rem;margin-top:12px">上司から読むように言われた本：『論点思考』『仮説思考』『具体と抽象』『地頭力を鍛える』（フェルミ推定）。学生のうちに読んでおけばよかったと話していた。</p>
+
+<!-- ============ 4 ============ -->
+<div class="sec"><span class="icon">🎒</span><h2>インターンは役に立ったか</h2></div>
+<div class="grid">
+  <div class="box c-blue"><h3>2年生のころ</h3><ul>
+    <li>1年生のときはコロナで授業がつまらず、大学選びを後悔していた</li>
+    <li>2年生で志村クラスになり、いろいろな社会人の話を聞いて面白そうだと思った</li>
+    <li>きっかけは、弟に勧められて見た映画。「とりあえずやってみる」と決めた</li>
+  </ul></div>
+  <div class="box c-green"><h3>必修インターン（不動産会社）</h3><ul>
+    <li>前半：来店したお客様のうち、どんな要因が契約につながるかを上司と分析</li>
+    <li>後半：SNSで何を発信するかの企画と運用</li>
+    <li>どちらも社内コンサルに近い仕事で、分析と提案に興味を持った → 就職の軸に</li>
+  </ul></div>
+  <div class="box c-orange"><h3>アルバイトも含めて</h3><ul>
+    <li>日系と外資系の両方の職場を経験できた</li>
+    <li>気軽に話せて、決めたことをすぐ試せる職場が自分に合うとわかった</li>
+  </ul></div>
+</div>
+<div class="box c-yellow" style="margin-top:14px"><h3>これからインターンに行く人へ</h3>
+  <ul>
+    <li><b>Yesマンになってみる</b>：「やってみる？」と言われたら、まず「やりたいです」。やりたくない仕事も含めて、やってみないと何にハマるかわからない</li>
+    <li><b>かわいがられる</b>：ランチに「一緒に行っていいですか？」と自分から声をかける。気になったことは「なぜあの案に決めたんですか？」と聞く。学生には誰も多くを期待していないので、かわいがられた方がいろいろな人や仕事につないでもらえる</li>
+    <li>いろいろな人と話してみないとわからないことが多い（前回のゲストと同じ意見）</li>
+  </ul>
+</div>
+
+<!-- ============ 5 ============ -->
+<div class="sec"><span class="icon">🔁</span><h2>ゲスト2：ベンチャーから転職した卒業生</h2></div>
+<p class="lead">同じく志村ゼミ1期生。インターン先だった社員3人の教育系ベンチャーに新卒で入り、2年半で大企業の人材教育の部署への転職が決まった。</p>
+<div class="logic">
+  <div class="box c-green"><h3>ベンチャーで良かったこと</h3><ul>
+    <li>入社してすぐ営業などを任され、職務経歴書に書けることが多い → 転職できた</li>
+    <li>大企業の新人は、1年目の仕事がパソコンの壁紙の差し替えという例もある</li>
+    <li>年収は最初300万円台、2年半で約600万円まで上がった</li>
+  </ul></div>
+  <div class="vs">⇔</div>
+  <div class="box c-pink"><h3>大変だったこと</h3><ul>
+    <li>同期がいないので悩みを話せない（シェアハウスの仲間に相談していた）</li>
+    <li>親には「会社が潰れないか」と心配された</li>
+    <li>有名企業でないと、東京で年収500〜600万円を狙うのはかなり難しい</li>
+  </ul></div>
+</div>
+<div class="grid" style="margin-top:14px">
+  <div class="box c-yellow"><h3>今やっておくこと</h3><ul>
+    <li><b>自己分析</b>：小さいころの夢、親に褒められたことなどを年代別に書き出す。ストレングスファインダーなどの診断も使える。社会人1〜2年目で「やりたいことと合っているか」と悩んだとき、解決できるのは自己分析だけ</li>
+    <li><b>資格</b>：例として行政書士（約500時間の勉強）、簿記2級</li>
+    <li><b>SPIの勉強</b>：iUの学生は、やってきたことが面白いので書類選考は通りやすい。落ちるのは適性検査（SPI）</li>
+  </ul></div>
+  <div class="box c-purple"><h3>キャリアは偶然</h3><ul>
+    <li>きれいなストーリーに見えるキャリアも、実際はたまたまの積み重ね</li>
+    <li>転職のきっかけはLinkedInへの登録、新卒の会社はインターンでの出会い</li>
+    <li>先生の紹介、インターン先でのチャンスなど、自分から動いて種をまいておく</li>
+    <li>大学の知名度で選ばれるわけではない。話せる経験（ネタ）を持つ。就活は3年生から始まるので、2年生の今が勝負</li>
+  </ul></div>
+</div>
+
+<!-- ============ 6 ============ -->
+<div class="sec"><span class="icon">🌐</span><h2>外資系と日系の違い（秋山先生の質問から）</h2></div>
+<ul class="flow">
+  <li style="--c:var(--blue)"><b class="h">給与・福利厚生</b>秋山先生がAIで調べた範囲では、外資系と日系で平均給与や福利厚生に大きな差はなかった。ゲストも「給料はほぼ同じ」</li>
+  <li style="--c:var(--green)"><b class="h">コミュニケーション</b>違いは外資か日系かより<b>業界</b>による。コンサルは結論から話す文化が強い。お客様からは、もっとざっくり話してほしいと思われることもある</li>
+  <li style="--c:var(--orange)"><b class="h">転職先として外資が人気な理由</b>年収の上限が高いから（例：30歳で1,000万円）。職種でも違い、お客様と向き合う部署は高く、管理部門（コストセンター）は低めになりやすい</li>
+</ul>
+<div class="box" style="margin-top:6px"><h3>学生からの質問</h3>
+  <p style="margin:0"><b>Q.</b> AIを使いこなす世代が社会に出たら、コンサルの仕事はなくなるのでは？<br><b>A.</b> 課題の整理など「上流」ができる人は意外と少ない。それができる人が増えない限り、なくならないと思う。</p>
+</div>
+
+<!-- ============ 7 ============ -->
+<div class="sec"><span class="icon">❓</span><h2>授業で説明が省略された用語</h2></div>
+<p class="lead">講義中に出たが、教室で説明されなかった言葉。</p>
+<ol class="qa">
+  <li><span class="q">PMO・PoCとは？</span>
+    <span class="ctx">ゲストの1年目の仕事の説明で出た</span>
+    <span class="a"><b class="lb">答え</b>PMO（Project Management Office）は、プロジェクトマネージャーを補佐し、進捗・課題・資料などを管理する役割や組織。PoC（Proof of Concept、概念実証）は、本格的に導入する前に、小さな範囲で試して効果や実現できるかを確かめること。数か月単位で行うことが多い。</span></li>
+  <li><span class="q">ジョブ型採用とは？</span>
+    <span class="ctx">秋山先生が質問し、ゲストが「部署ごとに面接する形」と答えた</span>
+    <span class="a"><b class="lb">答え</b>仕事の内容（職務）を先に決め、その仕事ができる人を採用する方法。入社後に配属先が決まる日本の一般的な新卒採用（メンバーシップ型）と違い、職種や部署を決めて応募する。</span></li>
+  <li><span class="q">SPIとは？</span>
+    <span class="ctx">「iUの学生は書類は通るがSPIで落ちる」という話で出た</span>
+    <span class="a"><b class="lb">答え</b>リクルートが提供する適性検査。言語（国語）と非言語（数学）の能力検査と、性格検査からなる。多くの企業が選考の初めに使う。問題集で対策できる。</span></li>
+  <li><span class="q">コストセンターとは？</span>
+    <span class="ctx">管理部門は年収が低めになりやすい理由として出た</span>
+    <span class="a"><b class="lb">答え</b>直接は売上を生まず、費用だけが計上される部門（経理・人事・総務など）。売上を生む部門はプロフィットセンターと呼ばれる。Day5で扱った「会社の中の組織」の話とつながる。</span></li>
+</ol>
+
+<div class="box c-yellow" style="margin-top:6px">
+  <h3>考えてみよう</h3>
+  <p style="margin:0">ゲスト2のやり方で自己分析をしてみよう。小学生・中学生・高校生・大学生のそれぞれで「夢」「人に褒められたこと」「夢中になったこと」を書き出し、共通点を探す。</p>
+</div>
+
+</div>
+</body>
+</html>
