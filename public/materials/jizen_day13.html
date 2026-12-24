@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Day13 インターン・就職・転職 - 卒業生のキャリアと、新卒・転職の基礎知識</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --bg:#fff8ee; --dots:#ffd9b8; --card:#ffffff; --ink:#22202b; --muted:#6c6878; --edge:#22202b;
+    --pink:#ff5c8a; --pink-bg:#ffe3ec; --orange:#ff8a3d; --orange-bg:#ffe9d9;
+    --yellow:#e0a800; --yellow-bg:#fff4cc; --green:#2bb673; --green-bg:#dcf7e8;
+    --blue:#3d8bff; --blue-bg:#e0edff; --purple:#9b5cff; --purple-bg:#efe4ff;
+    --mark:#ffe55c; --mark-pink:#ffc2d4; --shadow:4px 4px 0 var(--edge);
+    --old:#9b5cff; --new:#ff8a3d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#1b1824; --dots:#2c2738; --card:#262233; --ink:#f4f1fa; --muted:#b2acc2; --edge:#0c0a12;
+      --pink-bg:#40202d; --orange-bg:#40291b; --yellow-bg:#3d3418; --green-bg:#173528;
+      --blue-bg:#1a2a45; --purple-bg:#2e2147; --mark:#7a6a12; --mark-pink:#7a2a44;
+    }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); line-height:1.8; font-size:16px;
+    font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    background-color:var(--bg);
+    background-image:radial-gradient(var(--dots) 1.5px, transparent 1.5px); background-size:22px 22px; }
+  .wrap { max-width:900px; margin:0 auto; padding:20px 16px 80px; }
+  .backlink { display:inline-block; font-weight:800; font-size:.9rem; color:var(--ink); text-decoration:none;
+    background:var(--card); border:2px solid var(--edge); border-radius:999px; padding:4px 14px; box-shadow:2px 2px 0 var(--edge); }
+
+  .hero { position:relative; margin:20px 0 28px; padding:32px 24px 28px; border:3px solid var(--edge); border-radius:28px;
+    background:linear-gradient(135deg,#9b5cff 0%,#3d8bff 50%,#2bb673 100%); color:#fff; box-shadow:6px 6px 0 var(--edge); overflow:hidden; }
+  .hero::after { content:""; position:absolute; right:-40px; top:-40px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.18); }
+  .hero .chip { display:inline-block; background:#fff; color:#22202b; font-weight:800; font-size:.8rem;
+    border:2px solid #22202b; border-radius:999px; padding:2px 12px; transform:rotate(-2deg); }
+  .hero h1 { font-size:clamp(1.7rem,6vw,2.5rem); line-height:1.3; margin:14px 0 6px; font-weight:800; text-shadow:3px 3px 0 rgba(34,32,43,.35); }
+  .hero p { margin:0; font-weight:700; }
+  .hero .emoji { position:absolute; right:22px; bottom:12px; font-size:3.2rem; transform:rotate(10deg); }
+  @media (max-width:600px) { .hero .emoji { top:12px; bottom:auto; right:12px; font-size:2.4rem; } .hero h1 { margin-top:22px; } }
+
+  .intro { background:var(--card); border:3px solid var(--edge); border-radius:22px; padding:18px 20px; box-shadow:var(--shadow); }
+  .intro p { margin:0 0 8px; } .intro p:last-child { margin:0; }
+
+  .sec { display:flex; align-items:center; gap:10px; margin:44px 0 16px; }
+  .sec .icon { flex:none; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; font-size:1.5rem;
+    background:var(--card); border:3px solid var(--edge); box-shadow:3px 3px 0 var(--edge); }
+  .sec h2 { margin:0; font-size:clamp(1.2rem,4.5vw,1.55rem); font-weight:800; line-height:1.35;
+    background:linear-gradient(transparent 62%, var(--mark) 62%); padding:0 4px; }
+
+  /* 問い */
+  .qs { list-style:none; margin:0; padding:0; counter-reset:q; }
+  .qs li { counter-increment:q; position:relative; background:var(--card); border:3px solid var(--edge); border-radius:18px;
+    padding:14px 16px 14px 62px; margin:0 0 14px; box-shadow:var(--shadow); font-weight:700; }
+  .qs li::before { content:"Q" counter(q); position:absolute; left:14px; top:14px; width:36px; height:36px; border-radius:10px;
+    background:var(--pink); color:#fff; font-weight:800; display:grid; place-items:center; border:2px solid var(--edge); transform:rotate(-6deg); font-size:.9rem; }
+  .qs li span { display:block; font-weight:400; font-size:.9rem; color:var(--muted); margin-top:4px; }
+
+  .then { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+  .box { background:var(--card); border:3px solid var(--edge); border-radius:22px; padding:16px 18px; box-shadow:var(--shadow); }
+  .box h3 { margin:0 0 6px; font-size:1.05rem; font-weight:800; }
+  .box ul { margin:0; padding-left:1.2em; }
+  .box.old { background:var(--purple-bg); } .box.new { background:var(--orange-bg); }
+
+  .em { font-weight:800; background:linear-gradient(transparent 55%, var(--mark-pink) 55%); padding:0 2px; }
+  .src { font-size:.82rem; color:var(--muted); line-height:1.7; }
+  .src a { color:var(--blue); word-break:break-all; }
+  .src ul { padding-left:1.2em; }
+  .rank2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin-top:6px; }
+  .rk { background:var(--card); border:3px solid var(--edge); border-radius:22px; box-shadow:var(--shadow); overflow:hidden; }
+  .rk h3 { margin:0; padding:10px 16px; color:#fff; font-size:1rem; font-weight:800; }
+  .rk.o h3 { background:var(--old); } .rk.n h3 { background:var(--new); }
+  .rk ol { list-style:none; margin:0; padding:6px 0; counter-reset:r; }
+  .rk li { counter-increment:r; display:flex; align-items:baseline; gap:8px; padding:5px 16px; border-bottom:1px dashed var(--muted); font-size:.95rem; }
+  .rk li:last-child { border-bottom:none; }
+  .rk li::before { content:counter(r); flex:none; width:1.6em; font-weight:800; color:var(--muted); }
+  .rk li .nm { flex:1; } .rk li .mc { font-weight:800; white-space:nowrap; }
+  .rk li.jp .nm::after { content:"日本"; margin-left:6px; font-size:.7rem; font-weight:800; color:#fff; background:#e60033; border-radius:6px; padding:0 6px; vertical-align:1px; }
+  .rk .tot { background:var(--yellow-bg); padding:10px 16px; font-weight:800; border-top:2px solid var(--edge); }
+  .rk .tot b { font-size:1.25rem; }
+  .big { text-align:center; margin:16px 0 4px; font-weight:800; font-size:1.05rem; }
+  .big b { font-size:1.6rem; background:linear-gradient(transparent 55%, var(--mark-pink) 55%); padding:0 4px; }
+  .em { font-weight:800; background:linear-gradient(transparent 55%, var(--mark-pink) 55%); padding:0 2px; }
+  .src { font-size:.82rem; color:var(--muted); line-height:1.7; }
+  .src a { color:var(--blue); word-break:break-all; }
+  .src ul { padding-left:1.2em; }
+
+  .box { background:var(--card); border:3px solid var(--edge); border-radius:22px; padding:16px 18px; box-shadow:var(--shadow); }
+  .box h3 { margin:0 0 6px; font-size:1.05rem; font-weight:800; }
+  .box p { margin:0 0 6px; } .box p:last-child { margin:0; }
+  .box ul { margin:0; padding-left:1.2em; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+  .box.a { background:var(--blue-bg); } .box.b { background:var(--green-bg); } .box.y { background:var(--yellow-bg); } .box.p { background:var(--pink-bg); }
+  .tag { display:inline-block; font-size:.75rem; font-weight:800; border:2px solid var(--edge); border-radius:999px; padding:0 10px; margin-right:6px; background:var(--card); }
+
+
+  .lead2 { margin:0 0 14px; }
+  .note2 { font-size:.82rem; color:var(--muted); margin:8px 2px 0; line-height:1.6; }
+  .viz { background:var(--card); border:3px solid var(--edge); border-radius:22px; padding:14px 16px; box-shadow:var(--shadow);
+    --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s0:#b9b4c4; --grid:#e4e1ea; }
+  @media (prefers-color-scheme: dark) { .viz { --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s0:#5c566b; --grid:#3a3546; } }
+  .viz h3 { margin:0 0 8px; font-size:1rem; font-weight:800; }
+  .viz svg { display:block; width:100%; max-width:560px; margin:0 auto; height:auto; }
+  .viz svg.tri { max-width:420px; }
+  .viz svg text { font-family:inherit; fill:var(--ink); }
+  .viz svg .mu { fill:var(--muted); }
+  .lg { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.82rem; font-weight:700; margin-top:6px; }
+  .lg i { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:4px; }
+  .hb { display:grid; grid-template-columns:11em 1fr; gap:4px 10px; align-items:center; margin:5px 0; font-size:.86rem; }
+  .hb .bar { display:flex; align-items:center; gap:8px; }
+  .hb .bar i { display:block; height:20px; border-radius:0 4px 4px 0; flex:none; }
+  .hb .bar b { font-size:.82rem; white-space:nowrap; }
+  @media (max-width:600px) { .hb { grid-template-columns:7.5em 1fr; font-size:.78rem; } }
+  .tbl { width:100%; border-collapse:collapse; font-size:.85rem; }
+  .tbl th, .tbl td { padding:7px 8px; border-bottom:1px dashed var(--muted); text-align:left; vertical-align:top; }
+  .tbl thead th { background:var(--edge); color:#fff; white-space:nowrap; }
+  .tbl td:first-child { font-weight:800; white-space:nowrap; }
+  .tw { border:3px solid var(--edge); border-radius:18px; overflow:hidden; box-shadow:var(--shadow); background:var(--card); }
+  .scroll { overflow-x:auto; }
+  .types { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+  .types .t { background:var(--card); border:3px solid var(--edge); border-radius:16px; padding:10px 12px; box-shadow:3px 3px 0 var(--edge); }
+  .types .t b { display:block; } .types .t span { font-size:.84rem; color:var(--muted); display:block; }
+  .tl { list-style:none; margin:0; padding:0 0 0 22px; border-left:4px solid var(--edge); }
+  .tl li { position:relative; margin:0 0 10px; padding:6px 12px; background:var(--card); border:3px solid var(--edge); border-radius:14px; box-shadow:3px 3px 0 var(--edge); font-size:.88rem; }
+  .tl li::before { content:""; position:absolute; left:-35px; top:12px; width:16px; height:16px; border-radius:50%; background:var(--blue); border:3px solid var(--edge); }
+  .tl .yr { font-weight:800; color:var(--blue); margin-right:6px; }
+  .tl li.re::before { background:var(--pink); } .tl li.re .yr { color:var(--pink); }
+  .flowt td:nth-child(2) { white-space:nowrap; font-weight:800; color:var(--muted); }
+
+  .three { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  @media (max-width:700px) { .three { grid-template-columns:1fr; } }
+  .three .t { background:var(--card); border:3px solid var(--edge); border-radius:18px; padding:12px 14px; box-shadow:3px 3px 0 var(--edge); }
+  .three .t b { display:block; font-size:1.02rem; } .three .t small { display:block; color:var(--muted); font-size:.8rem; margin:2px 0 6px; }
+  .three .t ul { margin:0; padding-left:1.1em; font-size:.86rem; }
+  .flowbox { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:8px; align-items:center; }
+  .flowbox .nd { background:var(--card); border:3px solid var(--edge); border-radius:14px; padding:10px 12px; box-shadow:3px 3px 0 var(--edge); font-size:.86rem; }
+  .flowbox .nd b { display:block; font-size:.95rem; margin-bottom:2px; }
+  .flowbox .ar { font-weight:800; color:var(--muted); font-size:1.3rem; text-align:center; }
+  @media (max-width:640px) {
+    .tbl.cards thead { display:none; }
+    .tbl.cards tr { display:block; border-bottom:2px solid var(--edge); padding:6px 0; }
+    .tbl.cards td { display:block; border:none; padding:2px 12px; white-space:normal; }
+    .tbl.cards td:first-child { padding-top:6px; }
+    .tbl.cards td:not(:first-child)::before { content:attr(data-label) "："; font-weight:800; color:var(--muted); }
+    .tw.scroll:has(.cards) { overflow:visible; }
+  }
+
+  .hero { background:linear-gradient(135deg,#2bb673 0%,#3d8bff 55%,#9b5cff 100%); }
+  .pbox { position:relative; background:var(--card); border:3px solid var(--edge); border-radius:18px; box-shadow:var(--shadow); overflow:hidden; }
+  .pbox .ph { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px 6px 14px; background:var(--edge); color:#fff; font-weight:800; font-size:.85rem; }
+  .pbox button { font:inherit; font-size:.8rem; font-weight:800; cursor:pointer; background:var(--mark); color:#22202b; border:2px solid #fff; border-radius:999px; padding:2px 12px; }
+  .pbox pre { margin:0; padding:12px 14px; white-space:pre-wrap; word-break:break-all; font-family:inherit; font-size:.84rem; line-height:1.7; }
+  .pbox.long pre { font-size:.82rem; }
+  .steps { list-style:none; margin:0; padding:0; counter-reset:s; display:grid; gap:10px; }
+  .steps li { counter-increment:s; position:relative; background:var(--card); border:3px solid var(--edge); border-radius:16px; padding:10px 14px 10px 54px; box-shadow:3px 3px 0 var(--edge); font-size:.92rem; }
+  .steps li::before { content:counter(s); position:absolute; left:12px; top:10px; width:30px; height:30px; border-radius:50%; background:var(--blue); color:#fff; font-weight:800; display:grid; place-items:center; border:2px solid var(--edge); }
+  .steps li b { display:block; }
+  .sample { display:block; max-width:360px; margin:0 auto; text-align:center; text-decoration:none; color:var(--muted); font-size:.8rem; font-weight:700; }
+  .sample img { display:block; width:100%; height:auto; border:3px solid var(--edge); border-radius:14px; box-shadow:3px 3px 0 var(--edge); margin-bottom:4px; }
+  .parts { list-style:none; margin:12px auto 0; padding:0; max-width:560px; font-size:.86rem; }
+  .parts li { padding:3px 0; border-bottom:1px dashed var(--muted); } .parts li b { color:var(--blue); margin-right:6px; }
+  .mock { background:var(--card); border:3px solid var(--edge); border-radius:18px; box-shadow:var(--shadow); padding:14px 16px; font-size:.86rem; }
+  .mock .meta { font-size:.75rem; color:var(--muted); font-weight:700; }
+  .mock h4 { margin:2px 0 10px; font-size:1.05rem; font-weight:800; line-height:1.4; }
+  .mock .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width:640px) { .mock .two { grid-template-columns:1fr; } }
+  .mock .f { border-left:4px solid var(--s3, #1baf7a); background:var(--green-bg); border-radius:10px; padding:8px 10px; }
+  .mock .t { border-left:4px solid var(--orange); background:var(--orange-bg); border-radius:10px; padding:8px 10px; }
+  .mock .f b, .mock .t b { display:block; font-size:.78rem; }
+  .mock ul { margin:8px 0 0; padding-left:1.2em; }
+  .axes { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+  .axes .ax { background:var(--card); border:3px solid var(--edge); border-radius:16px; padding:10px 12px; box-shadow:3px 3px 0 var(--edge); text-align:center; }
+  .axes .ax .e { font-size:1.6rem; display:block; }
+  .axes .ax b { display:block; } .axes .ax span { font-size:.8rem; color:var(--muted); display:block; line-height:1.5; }
+  .flow3 { display:grid; grid-template-columns:1.1fr auto 1fr auto 1fr; gap:8px; align-items:center; }
+  .flow3 .col { display:grid; gap:6px; }
+  .flow3 .nd { background:var(--card); border:3px solid var(--edge); border-radius:14px; padding:8px 10px; box-shadow:3px 3px 0 var(--edge); font-size:.84rem; }
+  .flow3 .nd b { display:block; font-size:.92rem; }
+  .flow3 .nd.ai { background:var(--purple-bg); text-align:center; } .flow3 .nd.me { background:var(--yellow-bg); text-align:center; }
+  .flow3 .ar { font-weight:800; color:var(--muted); font-size:1.3rem; text-align:center; }
+  @media (max-width:700px) { .flow3 { grid-template-columns:1fr; } .flow3 .ar { transform:rotate(90deg); } }
+  .chk { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+  .chk li { background:var(--card); border:3px solid var(--edge); border-radius:14px; padding:8px 12px 8px 42px; position:relative; box-shadow:3px 3px 0 var(--edge); font-size:.9rem; }
+  .chk li::before { content:"✓"; position:absolute; left:12px; top:8px; width:22px; height:22px; border-radius:6px; background:var(--green); color:#fff; font-weight:800; display:grid; place-items:center; font-size:.8rem; border:2px solid var(--edge); }
+  .chk li span { display:block; font-size:.82rem; color:var(--muted); }
+
+  .hero { background:linear-gradient(135deg,#3d8bff 0%,#2bb673 55%,#e0a800 100%); }
+  .req { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; }
+  .req .r { background:var(--card); border:3px solid var(--edge); border-radius:16px; padding:10px 12px; box-shadow:3px 3px 0 var(--edge); }
+  .req .r .e { font-size:1.5rem; } .req .r b { display:block; } .req .r span { display:block; font-size:.84rem; color:var(--muted); line-height:1.55; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 10px; }
+  .chips span { background:var(--card); border:2px solid var(--edge); border-radius:999px; padding:1px 10px; font-size:.82rem; font-weight:700; }
+  .chips span.new { background:var(--yellow-bg); }
+  .rg { font-weight:800; font-size:.9rem; margin:8px 0 2px; }
+  .steps { list-style:none; margin:0; padding:0; counter-reset:s; display:grid; gap:10px; }
+  .steps li { counter-increment:s; position:relative; background:var(--card); border:3px solid var(--edge); border-radius:16px; padding:10px 14px 10px 54px; box-shadow:3px 3px 0 var(--edge); font-size:.92rem; }
+  .steps li::before { content:counter(s); position:absolute; left:12px; top:10px; width:30px; height:30px; border-radius:50%; background:var(--blue); color:#fff; font-weight:800; display:grid; place-items:center; border:2px solid var(--edge); }
+  .steps li b { display:block; } .steps li small { display:block; color:var(--muted); font-size:.8rem; margin-top:2px; }
+  .kpi { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+  .kpi div { background:var(--card); border:3px solid var(--edge); border-radius:16px; padding:10px 12px; box-shadow:3px 3px 0 var(--edge); }
+  .kpi small { display:block; font-size:.78rem; color:var(--muted); font-weight:700; } .kpi b { display:block; font-size:1.35rem; line-height:1.3; } .kpi span { font-size:.78rem; color:var(--muted); }
+  .lg3 { display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:stretch; }
+  @media (max-width:640px) { .lg3 { grid-template-columns:1fr; } .lg3 .ar { transform:rotate(90deg); } }
+  .lg3 .col { border:3px solid var(--edge); border-radius:16px; padding:12px 14px; box-shadow:3px 3px 0 var(--edge); }
+  .lg3 .col.th { background:var(--purple-bg); } .lg3 .col.wh { background:var(--orange-bg); }
+  .lg3 .col small { display:block; font-weight:800; color:var(--muted); font-size:.78rem; }
+  .lg3 .col b { display:block; font-size:1.1rem; margin-bottom:4px; }
+  .lg3 .col ul { margin:0; padding-left:1.2em; font-size:.88rem; }
+  .lg3 .ar { display:grid; place-items:center; font-size:1.6rem; font-weight:800; color:var(--muted); }
+  .gen { list-style:none; margin:0; padding:0 0 0 22px; border-left:4px solid var(--edge); }
+  .gen li { position:relative; margin:0 0 10px; padding:8px 12px; background:var(--card); border:3px solid var(--edge); border-radius:14px; box-shadow:3px 3px 0 var(--edge); font-size:.88rem; }
+  .gen li::before { content:""; position:absolute; left:-35px; top:14px; width:16px; height:16px; border-radius:50%; background:var(--purple); border:3px solid var(--edge); }
+  .gen li .y { font-weight:800; color:var(--purple); margin-right:6px; }
+  .gen li b { margin-right:4px; }
+  .golink { display:inline-flex; align-items:center; gap:6px; margin-top:12px; font-weight:800; color:var(--ink); text-decoration:none; background:var(--card); border:3px solid var(--edge); border-radius:999px; padding:6px 16px; box-shadow:3px 3px 0 var(--edge); }
+  .yr { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  @media (max-width:640px) { .yr { grid-template-columns:1fr; } }
+  .yr div { border:3px solid var(--edge); border-radius:14px; padding:8px 10px; background:var(--card); box-shadow:3px 3px 0 var(--edge); font-size:.86rem; }
+  .yr div b { display:block; font-size:1rem; }
+  .yr .y1 { background:var(--blue-bg); } .yr .y2 { background:var(--green-bg); } .yr .y3 { background:var(--orange-bg); }
+
+  .hero { background:linear-gradient(135deg,#ff6f91 0%,#9b6bff 50%,#3d8bff 100%); }
+  .pbox { position:relative; background:var(--card); border:3px solid var(--edge); border-radius:18px; box-shadow:var(--shadow); overflow:hidden; }
+  .pbox .ph { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px 6px 14px; background:var(--edge); color:#fff; font-weight:800; font-size:.85rem; }
+  .pbox button { flex:none; white-space:nowrap; font:inherit; font-size:.8rem; font-weight:800; cursor:pointer; background:var(--mark); color:#22202b; border:2px solid #fff; border-radius:999px; padding:2px 12px; }
+  .pbox pre { margin:0; padding:12px 14px; white-space:pre-wrap; word-break:break-all; font-family:inherit; font-size:.9rem; line-height:1.75; }
+  .qlist { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; }
+  .qlist li { background:var(--card); border:3px solid var(--edge); border-radius:14px; padding:8px 12px; box-shadow:3px 3px 0 var(--edge); font-size:.9rem; }
+  .qlist li b { display:block; font-size:.78rem; color:var(--muted); }
+  .chain { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:6px 0 10px; }
+  .chain span { background:var(--card); border:2px solid var(--edge); border-radius:999px; padding:3px 12px; font-weight:800; font-size:.86rem; }
+  .chain i { font-style:normal; font-weight:800; color:var(--muted); }
+  .time { display:inline-block; font-weight:800; background:var(--pink); color:#fff; border:2px solid var(--edge); border-radius:999px; padding:0 12px; margin-right:6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="backlink" href="/">← 実習Ⅰ Ⅱ 2D の一覧へ</a>
+
+<header class="hero">
+  <span class="chip">Day13</span>
+  <h1>インターン・就職・転職</h1>
+  <p>卒業生のキャリアと、新卒・転職の基礎知識</p>
+  <span class="emoji">🚪</span>
+</header>
+
+<div class="intro">
+  <p>ゲストは25年卒の卒業生、<b>五十嵐爽生さん</b>（志村ゼミ、ゼミ長）。新卒で就職し、2027年1月から転職先で働く。インターン・就職・転職の3つの段階について話を聞く。</p>
+  <p>この回の内容：①ゲスト：インターン・就職・転職を経験した卒業生　②新卒と転職の違い　③数字で見る離職と転職　④転職活動の流れ　⑤AIで準備するプロンプト</p>
+</div>
+
+<!-- ============ 1 ============ -->
+<div class="sec"><span class="icon">🎤</span><h2>ゲスト：インターン・就職・転職を経験した卒業生</h2></div>
+<p class="lead2"><b>五十嵐爽生さん</b>（2025年卒）。在学中は志村ゼミのゼミ長。卒業後、新卒で入社し、約1年9か月後の2027年1月に転職する。</p>
+<div class="chain">
+  <span>在学中：志村ゼミ（ゼミ長）</span><i>→</i>
+  <span>インターン</span><i>→</i>
+  <span>就職活動</span><i>→</i>
+  <span>2025年3月 卒業</span><i>→</i>
+  <span>2025年4月 新卒で入社</span><i>→</i>
+  <span>2027年1月 転職</span>
+</div>
+<p class="note2">Day12のゲスト2（ベンチャーに新卒で入り、2年半で転職）に続き、入社から2年以内に転職する例。</p>
+
+<h3 style="margin:18px 0 8px">質問の例</h3>
+<ul class="qlist">
+  <li><b>インターン</b>インターン先はどう選んだか。インターンで何がわかったか</li>
+  <li><b>インターン</b>インターンの経験は、就職活動でどう話したか</li>
+  <li><b>就職</b>就職活動はいつ始め、何社受けたか。決め手は何だったか</li>
+  <li><b>就職</b>ゼミ長の経験は、就職活動や仕事で役に立ったか</li>
+  <li><b>就職</b>入社前に思っていた仕事と、実際の仕事の違い</li>
+  <li><b>転職</b>転職を考えたきっかけ。いつ、誰に相談したか</li>
+  <li><b>転職</b>転職活動の進め方（エージェント・スカウト・紹介）と、仕事との両立</li>
+  <li><b>転職</b>新卒のときと転職のときで、会社を選ぶ基準は変わったか</li>
+  <li><b>後輩へ</b>学生のうちにやっておけばよかったこと</li>
+</ul>
+
+<!-- ============ 2 ============ -->
+<div class="sec"><span class="icon">⚖️</span><h2>新卒と転職の違い</h2></div>
+<div class="tw scroll"><table class="tbl cards">
+  <thead><tr><th>項目</th><th>新卒の就職</th><th>転職</th></tr></thead>
+  <tbody>
+    <tr><td>評価されるもの</td><td>将来の伸びしろ（ポテンシャル）、学生時代の経験</td><td>仕事の経験と実績、すぐに任せられること</td></tr>
+    <tr><td>時期</td><td>多くの会社がほぼ同じ時期に募集（一括採用）</td><td>通年。欠員や事業拡大に合わせて募集</td></tr>
+    <tr><td>書類</td><td>エントリーシート、履歴書</td><td>職務経歴書、履歴書</td></tr>
+    <tr><td>探し方</td><td>就職サイト、合同説明会、インターン</td><td>転職エージェント、スカウト（LinkedInなど）、知人の紹介</td></tr>
+    <tr><td>入社後</td><td>研修を受けてから配属されることが多い</td><td>研修は短く、配属先が決まった状態で入る</td></tr>
+  </tbody>
+</table></div>
+<div class="box y" style="margin-top:12px"><h3>第二新卒</h3><ul>
+  <li>卒業後1〜3年ほどで転職する若手を指すことが多い（法律上の決まった定義はない）</li>
+  <li>社会人としての基本を身につけていることと、若さ（伸びしろ）の両方が見られる</li>
+</ul></div>
+
+<!-- ============ 3 ============ -->
+<div class="sec"><span class="icon">📊</span><h2>数字で見る離職と転職</h2></div>
+<div class="kpi">
+  <div><small>大学卒の3年以内の離職率</small><b>31.2%</b><span>2023年3月卒。約3人に1人</span></div>
+  <div><small>転職者数</small><b>約330万人</b><span>2025年。2023年以降ほぼ横ばい</span></div>
+  <div><small>転職を希望する人</small><b>1,023万人</b><span>2025年。比較できる2013年以降で最多</span></div>
+</div>
+<div class="viz" style="margin-top:16px">
+  <h3>図1　事業所の規模別、大学卒の3年以内の離職率（2023年3月卒）</h3>
+  <div class="hb"><span>1,000人以上</span><span class="bar"><i style="width:29.1%;background:var(--s0)"></i><b>24.2%</b></span></div><div class="hb"><span>500〜999人</span><span class="bar"><i style="width:34.9%;background:var(--s0)"></i><b>29.0%</b></span></div><div class="hb"><span>100〜499人</span><span class="bar"><i style="width:38.1%;background:var(--s0)"></i><b>31.7%</b></span></div><div class="hb"><span>30〜99人</span><span class="bar"><i style="width:47.7%;background:var(--s0)"></i><b>39.7%</b></span></div><div class="hb"><span>5〜29人</span><span class="bar"><i style="width:60.9%;background:var(--s1)"></i><b>50.6%</b></span></div><div class="hb"><span>5人未満</span><span class="bar"><i style="width:70.0%;background:var(--s1)"></i><b>58.2%</b></span></div>
+  <p class="note2">規模が小さいほど離職率が高く、1,000人以上と5人未満では30ポイント以上の差がある（厚生労働省）。</p>
+</div>
+<p class="note2">「転職を希望する人」には、今の仕事を辞めて移りたい人と、今の仕事と並行して別の仕事もしたい人が含まれる（総務省「労働力調査」）。</p>
+
+<!-- ============ 4 ============ -->
+<div class="sec"><span class="icon">🧭</span><h2>転職活動の流れ</h2></div>
+<ol class="steps">
+  <li><b>自己分析と経験の整理</b>なぜ転職するか、次に何をしたいかを言葉にする。今の仕事でやったことを数字で書き出す</li>
+  <li><b>情報を集める</b>転職エージェントへの登録、スカウトサービス、知人の紹介。業界の動きも調べる</li>
+  <li><b>職務経歴書を書く</b>担当した仕事、役割、成果（数字）をまとめる</li>
+  <li><b>応募・面接</b>働きながら進めることが多い。面接では「なぜ辞めるか」と「なぜこの会社か」を聞かれる</li>
+  <li><b>内定・条件の確認</b>給与、仕事内容、勤務地、入社日を書面で確認する</li>
+  <li><b>退職の手続き</b>上司に退職を伝え、引き継ぎをする。期間の定めのない雇用なら、法律上は申し出から2週間で退職できる（民法627条）。就業規則の「1か月前」などの決まりも確認し、会社と話し合って日程を決める</li>
+  <li><b>入社</b>新しい職場で仕事を始める</li>
+</ol>
+
+<!-- ============ 5 ============ -->
+<div class="sec"><span class="icon">🤖</span><h2>AIで準備するプロンプト</h2></div>
+<p class="lead2">（ ）の部分を自分の内容に書き換えて使う。</p>
+<div style="display:grid;gap:14px">
+<div class="pbox">
+  <div class="ph"><span>プロンプト1：インターン先を考える</span><button type="button" data-copy="p1">コピー</button></div>
+  <pre id="p1">私の興味と強みは次のとおりです。
+興味：（例：海外、映像、データ分析）
+強み：（例：初対面でも話せる、地道な作業が続けられる）
+これをもとに、インターン先として合う業界・職種を3つ提案して。
+それぞれについて、インターン中に確かめたいこと（仕事の中身、向き不向き、社員の働き方）を3つずつ挙げて。</pre>
+</div>
+<div class="pbox">
+  <div class="ph"><span>プロンプト2：就職先の候補を比べる</span><button type="button" data-copy="p2">コピー</button></div>
+  <pre id="p2">就職先の候補として、次の会社を比べたいです。
+候補：（会社名を2〜3社入れる）
+仕事の内容、若手が任される仕事、平均勤続年数や離職率などの公開データ、
+入社後に身につくスキル、その後のキャリア（転職先の例）を表で比べて。出典のURLも付けて。</pre>
+</div>
+<div class="pbox">
+  <div class="ph"><span>プロンプト3：新卒からの転職を調べる</span><button type="button" data-copy="p3">コピー</button></div>
+  <pre id="p3">新卒で入社して1〜3年で転職する人について調べています。
+転職する主な理由、転職で評価されること、転職してうまくいった人と後悔した人の違いを、
+調査データと体験談に分けて整理して。出典のURLも付けて。</pre>
+</div>
+</div>
+<div class="grid2" style="margin-top:14px">
+  <div class="box a"><h3>確認すること</h3><ul>
+    <li>離職率や平均勤続年数は、どの年・どの範囲（会社全体か新卒か）の数字か</li>
+    <li>体験談は個人の例。調査データと分けて読む</li>
+  </ul></div>
+  <div class="box p"><h3>ゲストの話と比べる</h3><ul>
+    <li>AIの答えと、ゲストの実際の話で違う点を1つ探す</li>
+    <li>違いが出た理由（業界・職種・時期）を考える</li>
+  </ul></div>
+</div>
+
+<div class="sec"><span class="icon">📚</span><h2>出典</h2></div>
+<div class="src"><ul>
+  <li>離職率：<a href="https://www.mhlw.go.jp/stf/houdou/0000177553_00011.html">厚生労働省「新規学卒就職者の離職状況（令和5年3月卒業者）」</a>／<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000137940.html">厚生労働省「新規学卒者の離職状況」</a>／<a href="https://roumu.com/archives/133504.html">大卒の3年以内離職率は31.2%、企業規模で大きな差（労務ドットコム）</a></li>
+  <li>転職者数・転職等希望者数：<a href="https://www.stat.go.jp/info/guide/asu/pdf/2026asu_3-3.pdf">総務省統計局「労働のようす」（2026年版）</a></li>
+  <li>退職の申し出：<a href="https://jsite.mhlw.go.jp/ibaraki-roudoukyoku/yokuaru_goshitsumon/jigyounushi/jigyounushi_d/qa_jyametai.html">茨城労働局「退職の申出があった際には」</a>／<a href="https://www.pref.osaka.lg.jp/documents/6136/049.pdf">大阪府 労働相談資料</a></li>
+</ul></div>
+
+</div>
+<script>
+document.querySelectorAll('table.tbl.cards').forEach(function(t){
+  var h=[].map.call(t.querySelectorAll('thead th'),function(th){return th.textContent;});
+  t.querySelectorAll('tbody tr').forEach(function(tr){[].forEach.call(tr.children,function(td,i){if(h[i])td.setAttribute('data-label',h[i]);});});
+});
+document.querySelectorAll('button[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.copy).textContent;
+    var done=function(){b.textContent='コピーしました';setTimeout(function(){b.textContent='コピー';},1600);};
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){});}
+  });
+});
+</script>
+</body>
+</html>
