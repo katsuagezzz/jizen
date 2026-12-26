@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Day13 講義のまとめ - 伸びる産業の調べ方・卒業生のインターン、就職、転職・会社選びの3つのポイント</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#fff8ee; --dots:#ffd9b8; --card:#ffffff; --ink:#22202b; --muted:#6c6878; --edge:#22202b;
+    --pink:#ff5c8a; --pink-bg:#ffe3ec; --orange:#ff8a3d; --orange-bg:#ffe9d9;
+    --yellow:#e0a800; --yellow-bg:#fff4cc; --green:#2bb673; --green-bg:#dcf7e8;
+    --blue:#3d8bff; --blue-bg:#e0edff; --purple:#9b5cff; --purple-bg:#efe4ff;
+    --mark:#ffe55c; --mark-pink:#ffc2d4; --shadow:4px 4px 0 var(--edge);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#1b1824; --dots:#2c2738; --card:#262233; --ink:#f4f1fa; --muted:#b2acc2; --edge:#0c0a12;
+      --pink-bg:#40202d; --orange-bg:#40291b; --yellow-bg:#3d3418; --green-bg:#173528;
+      --blue-bg:#1a2a45; --purple-bg:#2e2147; --mark:#7a6a12; --mark-pink:#7a2a44;
+    }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); line-height:1.85; font-size:16px;
+    font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    background-color:var(--bg);
+    background-image:radial-gradient(var(--dots) 1.5px, transparent 1.5px); background-size:22px 22px; }
+  .wrap { max-width:860px; margin:0 auto; padding:20px 16px 80px; }
+  .backlink { display:inline-block; font-weight:800; font-size:.9rem; color:var(--ink); text-decoration:none;
+    background:var(--card); border:2px solid var(--edge); border-radius:999px; padding:4px 14px; box-shadow:2px 2px 0 var(--edge); }
+
+  .hero { position:relative; margin:20px 0 28px; padding:32px 24px 28px; border:3px solid var(--edge); border-radius:28px;
+    background:linear-gradient(135deg,#9b5cff 0%,#3d8bff 50%,#2bb673 100%); color:#fff; box-shadow:6px 6px 0 var(--edge); overflow:hidden; }
+  .hero::after { content:""; position:absolute; right:-40px; top:-40px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.18); }
+  .hero .chip { display:inline-block; background:#fff; color:#22202b; font-weight:800; font-size:.8rem;
+    border:2px solid #22202b; border-radius:999px; padding:2px 12px; transform:rotate(-2deg); }
+  .hero h1 { font-size:clamp(1.7rem,6vw,2.5rem); line-height:1.3; margin:14px 0 6px; font-weight:800; text-shadow:3px 3px 0 rgba(34,32,43,.35); }
+  .hero p { margin:0; font-weight:700; }
+  .hero .emoji { position:absolute; right:22px; bottom:12px; font-size:3.2rem; transform:rotate(10deg); }
+  @media (max-width:600px) { .hero .emoji { top:12px; bottom:auto; right:12px; font-size:2.4rem; } .hero h1 { margin-top:22px; } }
+
+  .take { background:var(--card); border:3px solid var(--edge); border-radius:22px; padding:18px 20px; box-shadow:var(--shadow); margin-bottom:8px; }
+  .take h2 { margin:0 0 8px; font-size:1.15rem; font-weight:800; }
+  .take ol { margin:0; padding-left:1.4em; }
+  .take li { margin:6px 0; font-weight:700; }
+
+  .sec { display:flex; align-items:center; gap:10px; margin:44px 0 16px; }
+  .sec .icon { flex:none; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; font-size:1.5rem;
+    background:var(--card); border:3px solid var(--edge); box-shadow:3px 3px 0 var(--edge); }
+  .sec h2 { margin:0; font-size:clamp(1.2rem,4.5vw,1.55rem); font-weight:800; line-height:1.35;
+    background:linear-gradient(transparent 62%, var(--mark) 62%); padding:0 4px; }
+  .lead { margin:0 0 14px; }
+  .linkbtn { display:inline-flex; align-items:center; gap:6px; margin:0 0 18px; font-weight:800; color:var(--ink); text-decoration:none;
+    background:var(--card); border:3px solid var(--edge); border-radius:999px; padding:4px 16px; box-shadow:3px 3px 0 var(--edge); }
+  .linkbtn:hover { transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--edge); }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .box { background:var(--card); border:3px solid var(--edge); border-radius:22px; padding:16px 18px; box-shadow:var(--shadow); }
+  .box.wide { grid-column:1/-1; }
+  .box h3 { margin:0 0 6px; font-size:1.08rem; font-weight:800; display:flex; align-items:center; gap:8px; }
+  .box h3 .tag { font-size:.75rem; color:#fff; background:var(--c); border:2px solid var(--edge); border-radius:999px; padding:0 10px; white-space:nowrap; }
+  .box ul { margin:0; padding-left:1.2em; }
+  .box li { margin:4px 0; }
+  .box .note { margin:8px 0 0; font-size:.9rem; background:var(--cb); border-radius:12px; padding:6px 12px; }
+  .c-pink { --c:var(--pink); --cb:var(--pink-bg); } .c-orange { --c:var(--orange); --cb:var(--orange-bg); }
+  .c-yellow { --c:var(--yellow); --cb:var(--yellow-bg); } .c-green { --c:var(--green); --cb:var(--green-bg); }
+  .c-blue { --c:var(--blue); --cb:var(--blue-bg); } .c-purple { --c:var(--purple); --cb:var(--purple-bg); }
+
+  .em { font-weight:800; background:linear-gradient(transparent 55%, var(--mark-pink) 55%); padding:0 2px; }
+  .ul { font-weight:800; background:linear-gradient(transparent 55%, var(--mark) 55%); padding:0 2px; }
+
+  .flow { list-style:none; margin:0; padding:0; counter-reset:f; }
+  .flow > li { counter-increment:f; position:relative; background:var(--card); border:3px solid var(--edge); border-radius:18px;
+    padding:12px 16px 12px 58px; margin:0 0 16px; box-shadow:var(--shadow); }
+  .flow > li::before { content:counter(f); position:absolute; left:14px; top:12px; width:32px; height:32px; border-radius:10px;
+    background:var(--c,var(--blue)); color:#fff; font-weight:800; display:grid; place-items:center; border:2px solid var(--edge); transform:rotate(-6deg); }
+  .flow > li b.h { display:block; font-size:1.02rem; }
+  .flow > li ul { margin:4px 0 0; padding-left:1.2em; }
+
+  .chain { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:6px 0 14px; }
+  .chain span { background:var(--card); border:2px solid var(--edge); border-radius:999px; padding:2px 12px; font-weight:800; font-size:.92rem; }
+  .chain i { font-style:normal; font-weight:800; color:var(--muted); }
+
+  .md { background:#22202b; color:#f4f1fa; border:3px solid var(--edge); border-radius:16px; padding:14px 16px; margin:10px 0 0;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.88rem; line-height:1.7; white-space:pre-wrap; overflow-x:auto; }
+  .md .c { color:#ffc531; }
+
+  .qa { list-style:none; margin:0; padding:0; counter-reset:q; }
+  .qa > li { counter-increment:q; position:relative; background:var(--card); border:3px solid var(--edge); border-radius:18px;
+    padding:14px 16px 14px 62px; margin:0 0 16px; box-shadow:var(--shadow); }
+  .qa > li::before { content:"Q" counter(q); position:absolute; left:14px; top:14px; width:36px; height:36px; border-radius:10px;
+    background:var(--pink); color:#fff; font-weight:800; display:grid; place-items:center; border:2px solid var(--edge); transform:rotate(-6deg); font-size:.9rem; }
+  .qa .q { display:block; font-weight:800; font-size:1.02rem; }
+  .qa .ctx { display:block; font-size:.85rem; color:var(--muted); margin:2px 0 8px; }
+  .qa .a { display:block; background:var(--green-bg); border-radius:12px; padding:8px 12px; font-size:.93rem; }
+  .qa .a b.lb { color:var(--green); margin-right:4px; }
+  .mx { display:grid; grid-template-columns:auto 1fr 1fr; gap:6px; font-size:.88rem; margin-top:8px; }
+  .mx div { background:var(--card); border:2px solid var(--edge); border-radius:10px; padding:6px 10px; }
+  .mx .hd { background:transparent; border:none; font-weight:800; text-align:center; padding:2px; }
+  .mx .rh { background:transparent; border:none; font-weight:800; writing-mode:horizontal-tb; display:flex; align-items:center; }
+  .mx b { display:block; }
+  @media (max-width:600px) { .mx { grid-template-columns:4.5em 1fr 1fr; font-size:.8rem; } }
+  .logic { display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:stretch; margin-top:6px; }
+  .logic .vs { display:grid; place-items:center; font-weight:800; color:var(--muted); }
+  @media (max-width:600px) { .logic { grid-template-columns:1fr; } .logic .vs { padding:0; } }
+
+  .pills { display:flex; flex-wrap:wrap; align-items:center; gap:6px 4px; margin:6px 0; }
+  .pills .pl { background:var(--card); border:2px solid var(--edge); border-radius:12px; padding:3px 10px; font-size:.86rem; line-height:1.45; }
+  .pills .pl b { display:block; font-size:.9rem; } .pills .pl small { color:var(--muted); font-size:.76rem; }
+  .pills .pl.in { background:var(--green-bg); } .pills .pl.out { background:var(--orange-bg); } .pills .pl.me { background:var(--purple-bg); }
+  .pills .ar { font-weight:800; color:var(--muted); }
+  .sb { display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:stretch; }
+  .sb .vs { display:grid; place-items:center; font-weight:800; font-size:1.3rem; }
+  @media (max-width:600px) { .sb { grid-template-columns:1fr; } .sb .vs { padding:0; } }
+  .warn { background:var(--pink-bg); border:3px solid var(--edge); border-radius:22px; padding:16px 18px; box-shadow:var(--shadow); }
+  .warn h3 { margin:0 0 6px; font-weight:800; }
+  .warn ul { margin:0; padding-left:1.2em; }
+  .stat { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .stat .t { background:var(--card); border:3px solid var(--edge); border-radius:18px; padding:12px 16px; box-shadow:3px 3px 0 var(--edge); }
+  .stat .t small { display:block; font-size:.8rem; color:var(--muted); font-weight:700; }
+  .stat .t b { display:block; font-size:1.25rem; line-height:1.35; }
+  .stat .t span { font-size:.8rem; color:var(--muted); }
+  .steps { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:8px 0; }
+  .steps span { background:var(--card); border:2px solid var(--edge); border-radius:999px; padding:2px 12px; font-weight:800; font-size:.88rem; }
+  .steps i { font-style:normal; color:var(--muted); font-weight:800; }
+
+  .hb { display:grid; grid-template-columns:9em 1fr; gap:4px 10px; align-items:center; margin:6px 0; font-size:.88rem; }
+  .hb .bar { display:flex; align-items:center; gap:8px; }
+  .hb .bar i { display:block; height:22px; border-radius:0 4px 4px 0; flex:none; min-width:3px; }
+  .hb .bar b { font-size:.84rem; white-space:nowrap; }
+  .tbl { width:100%; border-collapse:collapse; font-size:.88rem; background:var(--card); }
+  .tbl th, .tbl td { padding:8px 10px; border-bottom:1px dashed var(--muted); text-align:left; vertical-align:top; }
+  .tbl thead th { background:var(--edge); color:#fff; }
+  .tbl td:first-child { font-weight:800; white-space:nowrap; }
+  .tw { border:3px solid var(--edge); border-radius:18px; overflow:hidden; box-shadow:var(--shadow); }
+  .learn { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:600px) { .learn { grid-template-columns:1fr; } }
+  .learn .col { background:var(--card); border:3px solid var(--edge); border-radius:18px; padding:12px 14px; box-shadow:3px 3px 0 var(--edge); text-align:center; }
+  .learn .col h3 { margin:0 0 8px; font-size:1rem; }
+  .learn .nd { display:inline-block; border:2px solid var(--edge); border-radius:12px; padding:3px 12px; font-weight:800; font-size:.88rem; background:var(--yellow-bg); }
+  .learn .nd.b { background:var(--blue-bg); } .learn .nd.g { background:var(--green-bg); }
+  .learn .dn { color:var(--muted); font-weight:800; margin:2px 0; font-size:.85rem; }
+
+  .viz2 { background:var(--card); border:3px solid var(--edge); border-radius:22px; padding:14px 16px; box-shadow:var(--shadow); }
+  .viz2 h3 { margin:0 0 8px; font-size:1rem; font-weight:800; }
+  .viz2 svg { display:block; width:100%; max-width:520px; margin:0 auto; height:auto; }
+  .viz2 svg text { font-family:inherit; fill:var(--ink); }
+  .mail { background:#22202b; color:#f4f1fa; border:3px solid var(--edge); border-radius:16px; padding:12px 14px; font-size:.86rem; line-height:1.75; white-space:pre-wrap; }
+  .mail b { color:#ffc531; }
+  .hero { background:linear-gradient(135deg,#2bb673 0%,#3d8bff 55%,#9b5cff 100%); }
+  .tl4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .tl4 div { background:var(--card); border:3px solid var(--edge); border-radius:14px; padding:8px 10px; box-shadow:3px 3px 0 var(--edge); font-size:.86rem; }
+  .tl4 div b { display:block; font-size:.95rem; } .tl4 div small { display:block; color:var(--muted); font-weight:700; }
+  .tl4 div.now { background:var(--yellow-bg); }
+  @media (max-width:640px) { .tl4 { grid-template-columns:1fr 1fr; } }
+  .hero { background:linear-gradient(135deg,#ff6f91 0%,#9b6bff 50%,#3d8bff 100%); }
+  .tl4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .tl4 div { background:var(--card); border:3px solid var(--edge); border-radius:14px; padding:8px 10px; box-shadow:3px 3px 0 var(--edge); font-size:.86rem; }
+  .tl4 div b { display:block; font-size:.95rem; } .tl4 div small { display:block; color:var(--muted); font-weight:700; }
+  .tl4 div.now { background:var(--yellow-bg); }
+  @media (max-width:640px) { .tl4 { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="backlink" href="/">← 実習Ⅰ Ⅱ 2D の一覧へ</a>
+
+<header class="hero">
+  <span class="chip">実習Ⅰ Ⅱ 2D ／ Day13　講義のまとめ</span>
+  <h1>Day13 講義のまとめ</h1>
+  <p>伸びる産業の調べ方・卒業生のインターン、就職、転職・会社選びの3つのポイント</p>
+  <span class="emoji">🚪</span>
+</header>
+
+<a class="linkbtn" href="/materials/jizen_day13.html">📖 Day13の資料「インターン・就職・転職」を開く</a>
+
+<div class="take">
+  <h2>🎯 要点</h2>
+  <ol>
+    <li>就職先は、先輩の話や自分の好みだけでなく、<b>お金が流れ込む産業はどこか</b>から考える。VCや調査会社のレポートを、AIで日本語にして読む</li>
+    <li><b>ガートナー</b>（米国の調査会社）を覚える。ハイプサイクルと来年のテクノロジー予測で、技術が今どの段階にあるかがわかる</li>
+    <li>卒業生ゲスト：自主的なインターン3社と必修の実習を経て、Web系のベンチャーに新卒で入社。1年8か月働いて転職した</li>
+    <li>1社目では、営業先のリスト作りから契約まで1人で担当し、工夫して成果を伸ばした。ただ、環境が合わないと成長に上限があると感じた</li>
+    <li>会社選びの3つのポイント：<b>①自分を知る</b>（苦手なことを書き出す）<b>②仕事を知る</b>（同じ職種でも中身は違う）<b>③環境を確かめる</b>（口コミ、給与・福利厚生）</li>
+    <li>実習では<b>4か月の目標</b>を1つ決めてやり切る。面接では「目標に向けて続けられる人か」が見られる</li>
+  </ol>
+</div>
+
+<!-- ============ 1 ============ -->
+<div class="sec"><span class="icon">💰</span><h2>お金が流れ込む産業を調べる</h2></div>
+<p class="lead">ゲストの前に、志村が話した内容。Day8で扱ったa16zの復習から始まった。</p>
+<div class="chain"><span>国が投資する重点分野</span><i>→</i><span>VCも投資しやすい（リスクが下がる）</span><i>→</i><span>お金が流れ込む</span><i>→</i><span>5〜10年後に大きくなる産業</span></div>
+<div class="grid">
+  <div class="box c-blue"><h3>上から考える</h3><ul>
+    <li>VCは、5年後・10年後に大きくなる産業に投資する。投資先を探すためにレポートやブログを出している</li>
+    <li>就職や起業をする頃に伸びている業種がわかる</li>
+    <li>市場が大きく、お金が落ちているところから選ぶと失敗しにくい</li>
+  </ul></div>
+  <div class="box c-green"><h3>一次情報を自分で読む</h3><ul>
+    <li>SNSで大げさに紹介する人（いわゆる「驚き屋」）を通さず、元のレポートに直接あたる</li>
+    <li>英語のレポートも、AIに「日本語に訳して要約して」「更新があったらまとめて」と頼めば読める</li>
+    <li>「わかりやすく」「ゲームに例えて」など、自分に合う形に直させる</li>
+  </ul></div>
+  <div class="box c-orange"><h3>AIのサプライチェーン</h3><ul>
+    <li>チップ製造 → データセンター → AIサービス → それを売る会社、の順にお金が流れる</li>
+    <li>投資のお金が出る時期と、売上が立つ時期はずれる</li>
+    <li>来年はこの流れのどの部分が伸びるか、という目でレポートを読む</li>
+  </ul></div>
+</div>
+
+<h3 style="margin:22px 0 8px;font-size:1.05rem">ガートナーのレポートを読む</h3>
+<ul class="flow">
+  <li style="--c:var(--blue)"><b class="h">ハイプサイクル</b>新しい技術が、登場 → 期待が高まる → 一度落ち着く → 普及、のどの段階にあるかを1枚の図にしたもの。毎年発表される</li>
+  <li style="--c:var(--green)"><b class="h">来年のテクノロジー予測</b>ガートナーが出した2027年の予測を、資料のプロンプトでAIに要約させた</li>
+  <li style="--c:var(--orange)"><b class="h">出てきた言葉を覚える</b>ソブリン（国が主体の、という意味。ソブリンテック、ソブリンファンド）、使い捨てアプリケーション（必要なときにAIで作り、いらなくなったら捨てる）など</li>
+</ul>
+<p class="lead" style="font-size:.9rem">使い捨てアプリケーションは、Day8の「自分の教科書は自分で作る」と同じ考え方。集めた情報で、自分の目標を更新していく。</p>
+
+<!-- ============ 2 ============ -->
+<div class="sec"><span class="icon">🎤</span><h2>卒業生ゲスト：インターン・就職・転職</h2></div>
+<p class="lead">25年卒の卒業生（志村ゼミのゼミ長）。卒業式で優秀学生として表彰された。聞き手は秋山先生。</p>
+<div class="chain"><span>2021年4月 iUに入学</span><i>→</i><span>自主的なインターン3社＋必修の実習</span><i>→</i><span>3年生の終わりから就活、4年生の6月ごろ内定</span><i>→</i><span>2025年4月 Web系ベンチャーに入社</span><i>→</i><span>1年8か月後に転職</span></div>
+<p class="lead" style="font-size:.9rem">iUを選んだ理由：起業という選択肢があること、実習で社会人の経験ができること、普通の就職もできること。入学当時は起業したい学生が多かった。</p>
+
+<h3 style="margin:22px 0 8px;font-size:1.05rem">インターンと実習</h3>
+<div class="grid">
+  <div class="box c-blue"><h3>自主的なインターン（3社）</h3><ul>
+    <li>きっかけ：2年生まで「自分にはスキルも強みもない」と感じ、とりあえず行ってみた。面接で話せる経験もほしかった</li>
+    <li>内容：SNSマーケティングの補佐、新規事業のリサーチ（AIの活用）、SNSの運用とSEOの記事作成</li>
+    <li>身についたこと：SNS運用の考え方、新しいAIが出たらすぐ使ってみる習慣</li>
+  </ul></div>
+  <div class="box c-green"><h3>必修の実習</h3><ul>
+    <li>Web開発の会社だったが、配属は総務部。備品の管理、資料作り（避難経路の案内、社内会議のスライド）、観葉植物の世話</li>
+    <li>資料作りでは、文字のフォントをそろえるなど細かい点を指摘された</li>
+    <li>資料を作る力は、就職後にお客様向けの資料作りで役に立った</li>
+  </ul></div>
+  <div class="box c-yellow"><h3>雑務の経験</h3><ul>
+    <li>入社してすぐは、掃除などの雑務を頼まれることも多い</li>
+    <li>「意味があるのか」と思う仕事をやり切った経験が、あとで耐える力になった</li>
+  </ul></div>
+</div>
+
+<h3 style="margin:22px 0 8px;font-size:1.05rem">就職活動と1社目</h3>
+<div class="tl4">
+  <div><small>3年生の終わり〜</small><b>就活開始</b>就職サイトに登録して受けたが、うまく進まなかった</div>
+  <div><small>4年生の6〜7月</small><b>内定</b>約20社を受けた。自分で調べた会社に決めた</div>
+  <div><small>決め手</small><b>経験が活かせる</b>インターンでやったSEO・SNS・ホームページの仕事ができ、営業も経験できる</div>
+  <div class="now"><small>入社後</small><b>法人向けの新規営業</b>SEOのサービスを企業に売る。同期は13人、会社は30〜40人ほど</div>
+</div>
+<ul class="flow" style="margin-top:14px">
+  <li style="--c:var(--blue)"><b class="h">リストを作る</b>どんな会社に売るかを決め、営業先のリストを自分で作る</li>
+  <li style="--c:var(--green)"><b class="h">電話で約束を取る（テレアポ）</b>厳しい言葉で断られることもある</li>
+  <li style="--c:var(--orange)"><b class="h">オンラインで商談し、契約する</b>入社2か月目からは、採用の会社説明会も担当した</li>
+</ul>
+<div class="logic" style="margin-top:14px">
+  <div class="box c-green"><h3>自分で工夫したこと</h3><ul>
+    <li>教えてくれる上司や先輩が少なく、指示も「自分で考えて」が多かった</li>
+    <li>どんな相手に、どんな話をすれば契約につながるかを、段階ごとに分けて考えた</li>
+    <li>約束の件数は、月5〜10件から35〜40件に増えた。同期の中で上位に入った</li>
+  </ul></div>
+  <div class="vs">⇔</div>
+  <div class="box c-pink"><h3>転職を考えた理由</h3><ul>
+    <li>会議が長く、決めたことが1週間で変わることがよくあった</li>
+    <li>商談まで任されるようになった後、全員テレアポに戻された</li>
+    <li>自分で工夫しても、環境が合わないと成長に上限があると感じた</li>
+  </ul></div>
+</div>
+<p class="lead" style="font-size:.9rem">ゲストは「これは他人のせいにした話（他責）なので聞き流してよい」と断ったうえで、会社の環境について話した。まず自分の行動を見直した（自責）うえで、環境を変える判断をした。</p>
+
+<h3 style="margin:22px 0 8px;font-size:1.05rem">転職活動</h3>
+<div class="grid">
+  <div class="box c-blue"><h3>進め方</h3><ul>
+    <li>入社2年目の5月ごろに開始。転職エージェントに登録し、自己分析をやり直した</li>
+    <li>仕事を続けながら進め、決まるまで約半年かかった</li>
+    <li>はじめは営業以外（Webマーケティング、人材）を受けたが、最終面接などで落ちた</li>
+  </ul></div>
+  <div class="box c-green"><h3>2社目の決め手</h3><ul>
+    <li>業界：中古車を扱う大きな会社。リユース（中古品）の市場が伸びている</li>
+    <li>仕事：営業。問い合わせや登録があったお客様に対応する形（反響営業）</li>
+    <li>営業の中でも、好きな「商談」ができて、苦手な新規の電話営業がない仕事を選んだ</li>
+  </ul></div>
+  <div class="box c-yellow"><h3>ストレスの少ない立場を選ぶ</h3><ul>
+    <li>同じ業界でも、会社の立場で忙しさは違う（例：広告では、代理店と事業会社）</li>
+    <li>売る側か買う側か、新規開拓か問い合わせ対応かで、負担は大きく変わる</li>
+    <li>就職エージェントに勧められるまま決めない</li>
+  </ul></div>
+</div>
+
+<!-- ============ 3 ============ -->
+<div class="sec"><span class="icon">🧭</span><h2>会社選びの3つのポイント</h2></div>
+<p class="lead">就職と転職を経験したゲストが、学生に一番伝えたいこととして挙げた。</p>
+<ul class="flow">
+  <li style="--c:var(--blue)"><b class="h">自分を知る</b>やりたいこと・できることより先に、<b>苦手なこと・絶対にやりたくないこと</b>を書き出す。苦手を伸ばすより、得意を伸ばすほうが成長しやすい。避けられない苦手は、AIで補う方法を考える。目標は「なぜ？」を繰り返して深掘りする（例：お金を稼ぎたい → なぜ？ → 何がほしい？ → なぜそれがほしい？）</li>
+  <li style="--c:var(--green)"><b class="h">仕事を知る</b>同じ「営業」でも、新規開拓か問い合わせ対応か、電話かメール・SNSかで、仕事の中身も負担もまったく違う。職種の名前だけで決めず、①で書いた苦手を避けられるかを確かめる</li>
+  <li style="--c:var(--orange)"><b class="h">環境を確かめる</b>社員の口コミサイトで、働き方や成長できるかを調べる。目標にしたい人がいれば、その人が働いていた会社を調べる。給与や福利厚生は高めの会社を選ぶ。つらいときに「給料が低いから」と辞める言い訳を作らないため</li>
+</ul>
+<div class="box c-yellow" style="margin-top:14px"><h3>目標がはっきりしていると判断の基準になる</h3>
+  <ul>
+    <li>本当にほしいもの・かなえたいことが明確なら、厳しい環境でも続けるかどうかを自分で決められる</li>
+    <li>あいまいな目標（「お金持ちになりたいから起業する」など）は、途中で崩れやすい</li>
+  </ul>
+</div>
+
+<!-- ============ 4 ============ -->
+<div class="sec"><span class="icon">🎯</span><h2>実習でやっておくこと</h2></div>
+<div class="logic">
+  <div class="box c-blue"><h3>4か月の目標を1つ決める</h3><ul>
+    <li>内容は何でもよい（例：資料を作れるようになる、売上を〇〇円作る）</li>
+    <li>決めたら、達成するまで続ける</li>
+    <li>うまくいかなくても「自分はこれが苦手だ」とわかれば、自己分析の材料になる</li>
+  </ul></div>
+  <div class="vs">→</div>
+  <div class="box c-green"><h3>面接で話せる</h3><ul>
+    <li>「この目標を立て、毎日これをして、達成した」と説明できる</li>
+    <li>新卒の面接では「すぐ辞めないか」が見られる。目標に向けてやり抜く力（グリット）を示せる</li>
+    <li>ゲスト自身も「当時の自分に、目標を立ててやれと言いたい」と話した</li>
+  </ul></div>
+</div>
+
+<!-- ============ 5 ============ -->
+<div class="sec"><span class="icon">❓</span><h2>授業で答えられなかった質問・説明が省略された用語</h2></div>
+<p class="lead">教室で答えが出なかった問いと、説明されなかった言葉。</p>
+<ol class="qa">
+  <li><span class="q">a16zとは？ 創業者は何で有名？</span>
+    <span class="ctx">Day8で扱ったが、「覚えている人は？」と聞かれて答えが出なかった</span>
+    <span class="a"><b class="lb">答え</b>アンドリーセン・ホロウィッツ。米国シリコンバレーのベンチャーキャピタル（VC）で、2009年に設立。創業者の1人マーク・アンドリーセンは、インターネット初期のブラウザ「ネットスケープ」を作った人。Aとzの間に16文字あるので「a16z」と書く。</span></li>
+  <li><span class="q">ガートナーとは？ ハイプサイクルとは？</span>
+    <span class="ctx">その場でAIに調べさせた。「コンサル・シンクタンク」「米国の会社」とだけ確認した</span>
+    <span class="a"><b class="lb">答え</b>ガートナーは1979年設立の米国の調査・助言会社。企業にITの調査結果や助言を提供する。ハイプサイクルは、技術への期待が時間とともにどう変わるかを示す図で、黎明期 → 「過度な期待」のピーク期 → 幻滅期 → 啓発期 → 生産性の安定期の5段階に分ける。</span></li>
+  <li><span class="q">ソブリンとは？</span>
+    <span class="ctx">「知っている？」と聞かれ、学生がAIで調べて答えた</span>
+    <span class="a"><b class="lb">答え</b>英語のsovereign（主権のある、国家の）。ソブリンAI・ソブリンテックは、他国に頼らず自国で開発・管理するAIや技術のこと。ソブリン・ウェルス・ファンドは、国が持つ資産を運用する政府系ファンド（例：シンガポールのテマセク）。</span></li>
+  <li><span class="q">LQMとは？</span>
+    <span class="ctx">ガートナーの予測に出た言葉。「LLMではない」とだけ説明された</span>
+    <span class="a"><b class="lb">答え</b>Large Quantitative Model（大規模定量モデル）。文章で学ぶLLM（大規模言語モデル）に対し、数値データや物理・化学の計算をもとに学ぶAIモデル。新素材や薬の開発、金融などでの利用が想定されている。</span></li>
+  <li><span class="q">SEO・MEOとは？</span>
+    <span class="ctx">ゲストの仕事の説明で出た。SEOは秋山先生が例で補足した</span>
+    <span class="a"><b class="lb">答え</b>SEO（検索エンジン最適化）は、Googleなどで検索したときに、自社のページが上位に表示されるようにする取り組み。MEO（マップエンジン最適化）は、Googleマップの検索で店舗が上位に表示されるようにする取り組み。</span></li>
+  <li><span class="q">無形商材・反響営業とは？</span>
+    <span class="ctx">ゲストの1社目と2社目の営業の違いとして出た</span>
+    <span class="a"><b class="lb">答え</b>無形商材は、サービスや広告など形のない商品。反響営業は、広告や問い合わせに反応したお客様に対応する営業。自分から知らない相手に連絡する新規開拓（テレアポなど）と比べ、相手にすでに関心がある。</span></li>
+  <li><span class="q">グリットとは？</span>
+    <span class="ctx">面接で見られる力として、ゲストが使った</span>
+    <span class="a"><b class="lb">答え</b>英語のgrit。長い目標に向けて、情熱を持って粘り強く続ける力。「やり抜く力」と訳される。米国の心理学者アンジェラ・ダックワースの研究で広まった。</span></li>
+</ol>
+
+<div class="box c-yellow" style="margin-top:6px">
+  <h3>考えてみよう</h3>
+  <p style="margin:0">①これまでを振り返り、苦手なこと・やりたくないことを10個書き出す。②4月からの実習で達成したい目標を1つ決め、「なぜそれを達成したいか」を3回深掘りする。</p>
+</div>
+
+</div>
+</body>
+</html>
